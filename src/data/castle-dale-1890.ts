@@ -38,7 +38,7 @@ export const RECONSTRUCTIONS: Reconstruction[] = [
     model: 'Claude Opus 5.5',
     title: 'The Valley at Four O’Clock',
     description:
-      'A naturalistic landscape set on present-day USGS terrain, with Cottonwood Creek’s cottonwoods, lucerne and stubble fields, and the bench rising above town. Drawn on M. F. Shelton’s townsite survey of 28 December 1880.',
+      'A naturalistic landscape set on present-day USGS terrain, with Cottonwood Creek’s cottonwoods, lucerne and stubble fields, and the bench rising above town. Drawn on M. J. Shelton’s townsite survey of 28 December 1880.',
     highlights: [
       'Drag the light slider through an afternoon of 20 September 1890',
       'Jump to preset views — Public Square, the bench, the Wasatch Plateau',
@@ -109,7 +109,7 @@ export const STYLE_BLURB: Record<ReconstructionStyle, string> = {
 
 /** The source maps all four reconstructions were built from. */
 export const SOURCE_MAPS = [
-  { title: 'Castle Dale townsite plat', date: 'Surveyed 1880', note: 'M. F. Shelton — street grid, block and lot numbers' },
+  { title: 'Castle Dale townsite plat', date: 'Surveyed 1880', note: 'M. J. Shelton — street grid, block and lot numbers' },
   { title: 'Sanborn fire insurance map', date: '1917', note: 'Building footprints and materials a generation later' },
   { title: 'USGS topographic map', date: 'ca. 1990', note: 'Terrain, the creek shelf, and the bench above town' },
   { title: 'Architectural reconnaissance survey', date: '1986–87', note: 'Surviving historic houses and their construction' },
