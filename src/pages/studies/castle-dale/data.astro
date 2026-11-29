@@ -40,10 +40,7 @@ const authorities = Object.entries(lp.by_authority);
         <figure><img src="/images/studies/castle-dale/data/castle-dale-pyramid-1880.png" alt="Population pyramid of Castle Dale in 1880, males and females by ten-year age band" loading="lazy" decoding="async" /><figcaption>1880: {pop.years['1880'].persons} persons</figcaption></figure>
         <figure><img src="/images/studies/castle-dale/data/castle-dale-pyramid-1900.png" alt="Population pyramid of Castle Dale in 1900, males and females by ten-year age band" loading="lazy" decoding="async" /><figcaption>1900: {pop.years['1900'].persons} persons</figcaption></figure>
       </div>
-      <details>
-        <summary>Sources and method</summary>
-        {years.map((y) => <p class="small"><strong>{y}.</strong> {pop.years[y].source}</p>)}
-      </details>
+      <p class="small sources">Sources: 1880 and 1900 U.S. Census population schedules, Castle Dale Precinct; BLM General Land Office patent records. Compiled by the Castle Dale One-Place Study.</p>
     </section>
 
     <section aria-labelledby="hh-h">
@@ -63,10 +60,10 @@ const authorities = Object.entries(lp.by_authority);
       <p><strong>{lp.patents}</strong> patents covering <strong>{fmtNum(Math.round(lp.acres))}</strong> acres, first issued {lp.first} and last {lp.last}. <a href="/data/castle-dale-land/">Browse every patent</a>.</p>
       <table class="cd-table">
         <caption>Patents by five-year period</caption>
-        <thead><tr><th scope="col">Years</th><th scope="col">Patents</th><th scope="col"><span class="sr">Share</span></th></tr></thead>
+        <thead><tr><th scope="col">Years</th><th scope="col">Patents</th><th scope="col">Share of {lp.patents}</th></tr></thead>
         <tbody>
           {fiveYears.map(([k, v]) => (
-            <tr><th scope="row">{k}</th><td>{v}</td><td><span class="bar" style={`width:${Math.round(((v as number) / maxFive) * 100)}%`}></span></td></tr>
+            <tr><th scope="row">{k}</th><td>{v}</td><td><span class="pct">{Math.round(((v as number) / lp.patents) * 100)}%</span><span class="bar" style={`width:${Math.round(((v as number) / maxFive) * 100)}%`}></span></td></tr>
           ))}
         </tbody>
       </table>
@@ -99,6 +96,7 @@ const authorities = Object.entries(lp.by_authority);
   .cd-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9375rem; }
   .cd-table caption { text-align: left; font-weight: 600; padding-bottom: 0.4rem; }
   .cd-table th, .cd-table td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--color-border-light, #e5e5e5); }
+  .pct { display: block; font-size: 0.8125rem; margin-bottom: 0.15rem; }
   .bar { display: block; height: 0.7rem; background: var(--mesa-red, #C85A54); border-radius: 2px; }
   .sr { position: absolute; left: -9999px; }
   .pyramids { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
