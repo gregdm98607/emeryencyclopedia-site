@@ -28,6 +28,11 @@ export interface Reconstruction {
   highlights: string[];
   /** Approximate file weight, shown so readers on slow links know. */
   weight: string;
+  /** Experimental plates sit beside the main set and are labelled as such. */
+  experimental?: boolean;
+  /** Lead sentence and paragraphs shown at the top of the viewer page. */
+  introLead?: string;
+  intro?: string[];
 }
 
 export const RECONSTRUCTIONS: Reconstruction[] = [
@@ -97,6 +102,43 @@ export const RECONSTRUCTIONS: Reconstruction[] = [
   },
 ];
 
+/**
+ * Experimental plates: posted beside the main set, never in place of one.
+ * Plate I-B sits next to Plate I (ruling chat-cdops-plate1-fable-post-20261128).
+ */
+export const EXPERIMENTAL: Reconstruction[] = [
+  {
+    slug: 'photo-claude-fable52',
+    plate: 'I-B',
+    style: 'photographic',
+    model: 'Claude Fable 5.2',
+    title: 'The Valley at Four O\u2019Clock, Second Reading',
+    description:
+      'The same afternoon of 20 September 1890, rebuilt from scratch by a newer AI model from the same terrain, plat and land records as Plate I. It sizes the town\u2019s blocks from the 1880 survey\u2019s tie to Section 34, prints the plat\u2019s own lettering, and grades every labelled place as on the plat, from a record, or approximate. Put it beside Plate I and see where two readings of the same evidence agree, and where they part.',
+    highlights: [
+      'Drag the light slider and watch the sun\u2019s height and bearing printed beneath it',
+      'Turn on the plat to see Shelton\u2019s 1880 lettering: Public Block, Academy, Courthouse, School',
+      'Open the Places tab: each landmark says how sure we are of it',
+      'Switch on land patents by decade, 1883\u20131920, and click a parcel',
+    ],
+    weight: '1.3 MB',
+    experimental: true,
+    introLead: 'An experiment, and labelled as one.',
+    intro: [
+      'This plate was built in November 2026 by Claude Fable 5.2, working only from the evidence behind Plate I: present-day USGS terrain, M. J. Shelton\u2019s townsite survey of 28 December 1880 as traced in 1975, and the 171 federal land patents of 1883\u20131920. It is not a photograph and not a survey. It is one careful reading of the records, offered so you can compare it with another.',
+      'Where the two plates differ, the difference is the point. This version makes the blocks slightly larger (32 rods from street to street, worked out from the plat\u2019s tie to the center of Section 34), so the town comes out about one percent wider. It leaves the Public Block empty, because no 1890 building there is documented in the sources it read. It sets the clock to railroad time, so its sun runs about seventeen minutes behind Plate I\u2019s at the same setting. Its houses are drawn on the platted lots but stand for no particular family; its fields are a model, not a map of who farmed where.',
+      'Tell us what you see. If you know where a house stood, or have a photograph of the town before 1910, write to us through the Contact page.',
+    ],
+  },
+];
+
+/** Every plate in reading order: Plate I-B sits directly after Plate I. */
+export const ALL_PLATES: Reconstruction[] = [
+  ...RECONSTRUCTIONS.slice(0, 1),
+  ...EXPERIMENTAL,
+  ...RECONSTRUCTIONS.slice(1),
+];
+
 export const STYLE_LABEL: Record<ReconstructionStyle, string> = {
   photographic: 'Photographic',
   simulation: 'Simulation',
@@ -115,4 +157,4 @@ export const SOURCE_MAPS = [
   { title: 'Architectural reconnaissance survey', date: '1986–87', note: 'Surviving historic houses and their construction' },
 ];
 
-export const getReconstruction = (slug: string) => RECONSTRUCTIONS.find((r) => r.slug === slug);
+export const getReconstruction = (slug: string) => ALL_PLATES.find((r) => r.slug === slug);
