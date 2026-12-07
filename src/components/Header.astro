@@ -34,13 +34,13 @@ const studiesSubmenu = [
 ];
 
 const navItems = [
-  { label: 'Home', href: '/', submenu: null },
-  { label: 'Chapters', href: '/chapters', submenu: chapterSubmenu },
-  { label: 'Studies', href: '/studies', submenu: studiesSubmenu },
-  { label: 'Articles', href: '/articles', submenu: null },
-  { label: 'Explore', href: '/explore', submenu: null },
-  { label: 'About', href: '/about', submenu: null },
-  { label: 'Resources', href: '/resources', submenu: null },
+  { label: 'Home', href: '/', submenu: null, compact: false },
+  { label: 'Chapters', href: '/chapters', submenu: chapterSubmenu, compact: false },
+  { label: 'Studies', href: '/studies', submenu: studiesSubmenu, compact: true },
+  { label: 'Articles', href: '/articles', submenu: null, compact: false },
+  { label: 'Explore', href: '/explore', submenu: null, compact: false },
+  { label: 'About', href: '/about', submenu: null, compact: false },
+  { label: 'Resources', href: '/resources', submenu: null, compact: false },
 ];
 
 function isActive(href: string): boolean {
@@ -83,7 +83,7 @@ function isActive(href: string): boolean {
 
           {/* Mega Menu Dropdown (desktop only) */}
           {item.submenu && (
-            <div class="header__mega-menu">
+            <div class={item.compact ? 'header__mega-menu header__mega-menu--compact' : 'header__mega-menu'}>
               <div class="header__mega-grid">
                 {item.submenu.map((section) => (
                   <div class="header__mega-section">
@@ -294,6 +294,16 @@ function isActive(href: string): boolean {
     pointer-events: none;
     z-index: 101;
   }
+
+  /* A short submenu (one section): a dropdown under its own item, not a full-width panel. */
+  .header__mega-menu--compact {
+    left: 0;
+    transform: none;
+    width: 22rem;
+    max-width: calc(100vw - 2rem);
+    padding: 1.5rem 1.75rem;
+  }
+  .header__mega-menu--compact .header__mega-grid { grid-template-columns: 1fr; }
 
   .header__menu-item:hover .header__mega-menu {
     visibility: visible;
