@@ -10,6 +10,19 @@
   ],
   "entries": [
     {
+      "id": "2026-11-20-cd-sops-registration",
+      "date": "2026-11-20",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "kind": "new",
+      "title": "The Castle Dale study is registered with the Society for One-Place Studies",
+      "summary": "The study now appears on the Society's register of one-place studies, alongside studies of single communities around the world. If your family lived in Castle Dale, the contact page says how to reach us.",
+      "href": "/contact/"
+    },
+    {
       "id": "2026-12-06-cd1890-map",
       "date": "2026-12-06",
       "edition": "2026-12",
