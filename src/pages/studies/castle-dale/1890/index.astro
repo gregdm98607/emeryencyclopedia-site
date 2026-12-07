@@ -2,6 +2,8 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { getStudy } from '../../../../data/studies';
 import {
+  PRIMARY,
+  PRIMARY_SOURCES,
   RECONSTRUCTIONS,
   EXPERIMENTAL,
   STYLE_LABEL,
@@ -11,9 +13,10 @@ import {
 } from '../../../../data/castle-dale-1890';
 
 const study = getStudy('castle-dale')!;
-const title = 'Castle Dale, 1890: Four Reconstructions';
+const title = 'Castle Dale, 1890: The Map and Five Reconstructions';
 const description =
-  'Four interactive 3-D reconstructions of Castle Dale, Utah, as it may have looked in 1890 — two photographic, two simulation-style — built from the 1880 townsite plat, the 1917 Sanborn map, and later surveys.';
+  'Castle Dale, Utah, in 1890, seen from above: a laser survey of the bare ground with the 1880 townsite plat and the first federal land patents laid on it, followed by five interactive 3-D reconstructions of the same town.';
+const mapViewer = `/studies/castle-dale/1890/${PRIMARY.slug}/`;
 
 const styles: ReconstructionStyle[] = ['photographic', 'simulation'];
 const models = [...new Set(RECONSTRUCTIONS.map((r) => r.model))];
@@ -21,7 +24,7 @@ const cell = (style: ReconstructionStyle, model: string) =>
   RECONSTRUCTIONS.find((r) => r.style === style && r.model === model)!;
 ---
 
-<BaseLayout title={title} description={description} image="/images/studies/castle-dale-1890/og.jpg">
+<BaseLayout title={title} description={description} image="/images/studies/castle-dale-1890/og-lidar.jpg">
   <article class="folio">
     <!-- ── Title sheet ─────────────────────────────────────────── -->
     <header class="sheet">
@@ -40,7 +43,7 @@ const cell = (style: ReconstructionStyle, model: string) =>
           <a href="/">Home</a><span>/</span>
           <a href="/studies/">One Place Studies</a><span>/</span>
           <a href={`/studies/${study.slug}/`}>{study.shortLabel}</a><span>/</span>
-          <span aria-current="page">1890 Reconstructions</span>
+          <span aria-current="page">1890</span>
         </nav>
 
         <p class="sheet__eyebrow">{study.title} &middot; Maps</p>
@@ -49,26 +52,134 @@ const cell = (style: ReconstructionStyle, model: string) =>
         </h1>
         <p class="sheet__lede">
           Ten years after the townsite was surveyed, and two years before the county built its brick
-          courthouse, what did Castle Dale look like? Nobody photographed it from above. These four
-          interactive models are an attempt to see it anyway &mdash; the same town, rebuilt four ways
-          from the surviving maps.
+          courthouse, what did Castle Dale look like? Nobody photographed it from above. This page
+          offers two ways to see it anyway: one map of the measured ground with the paper records
+          laid on it, and five models that imagine the town standing on that ground.
         </p>
         <dl class="sheet__coords">
           <div><dt>Lat.</dt><dd>39&deg;12&prime; N</dd></div>
           <div><dt>Long.</dt><dd>111&deg;01&prime; W</dd></div>
           <div><dt>Elev.</dt><dd>&asymp; 5,660 ft</dd></div>
-          <div><dt>Plates</dt><dd>I&ndash;IV</dd></div>
+          <div><dt>Sheets</dt><dd>1 map &middot; 5 models</dd></div>
         </dl>
-        <a class="sheet__jump" href="#plates">View the plates <span aria-hidden="true">&darr;</span></a>
+        <p class="sheet__jumps">
+          <a class="sheet__jump" href="#map">See the map <span aria-hidden="true">&darr;</span></a>
+          <a class="sheet__jump sheet__jump--ghost" href="#plates">The reconstructions <span aria-hidden="true">&darr;</span></a>
+        </p>
       </div>
     </header>
+
+    <!-- ── The map: measured ground and paper records ──────────── -->
+    <section id="map" class="lead" aria-labelledby="map-h">
+      <p class="lead__kicker">The map &middot; {STYLE_LABEL[PRIMARY.style]}</p>
+      <h2 id="map-h" class="lead__h">{PRIMARY.title}</h2>
+
+      <figure class="lead__fig">
+        <a class="lead__frame" href={mapViewer}>
+          <img
+            src="/images/studies/castle-dale-1890/lidar-claude-fable52-1800.webp"
+            alt="Top-down map of Castle Dale, Utah. The bare ground is coloured by height above Cottonwood Creek: pale blue-green along the creek, deep teal on the shelf where the town stands, rust red on the bench to the north. White squares mark the 34 blocks of the 1880 plat. Gold outlines mark the federal land patents dated 1883 to 1890, each with a name and a date."
+            width="1800"
+            height="1501"
+            decoding="async"
+          />
+          <span class="lead__enter">Open the map to zoom in &rarr;</span>
+        </a>
+        <figcaption>
+          Castle Dale from straight above. North is at the top; the sheet is about three miles wide.
+        </figcaption>
+      </figure>
+
+      <div class="lead__actions">
+        <a class="btn btn--primary" href={mapViewer}>Open the map</a>
+        <a class="btn btn--ghost" href={`/maps/castle-dale-1890/${PRIMARY.slug}.html`} target="_blank" rel="noopener">
+          Full screen <span aria-hidden="true">&#8599;</span>
+        </a>
+        {PRIMARY.print && (
+          <a class="btn btn--ghost" href={PRIMARY.print.href} download>
+            Download to print <span class="lead__size">{PRIMARY.weight}</span>
+          </a>
+        )}
+      </div>
+
+      <div class="lead__cols">
+        <div class="lead__text">
+          <h3>What you are looking at</h3>
+          <p>
+            This is not a photograph. In 2018 an aircraft swept the valley with a laser and measured
+            the height of the bare ground, one reading for every square metre, under the trees and
+            between the rooftops. We coloured that ground by how high it stands above Cottonwood
+            Creek. Pale blue-green is the creek bottom. Deep teal is the shelf where the town
+            stands. Sand and rust red are the bench that rises to the north.
+          </p>
+          <p>
+            Two sets of paper records are laid on top. The white squares are the 34 blocks of the
+            townsite as M.&nbsp;J. Shelton platted it on 28 December 1880. The gold lines are the 22
+            federal land patents in this frame dated by the end of 1890. Eighteen of them carry the
+            name on the patent and its date; four are slivers at the edge of the sheet.
+          </p>
+
+          <h3>What the map shows</h3>
+          <p>
+            The first paper followed the water. By the end of 1890, 93 percent of the ground within
+            5 metres of the creek&rsquo;s grade was under patent. Of the ground more than 35 metres
+            above it, 1 percent was. The patents hold to the bottoms and stop at the foot of the
+            bench. A small chart under the colour key gives the figure for each height.
+          </p>
+          <p>
+            The town itself stands a little above the creek. The crossing of Main and Center is 8
+            metres (28 feet) above the creek&rsquo;s grade, and the plat climbs from 1 metre at
+            Block 1 to 17 metres at Block 43. In 1898 W.&nbsp;H. Lever described the county seat as
+            standing &ldquo;on a mesa, on the north side of Cottonwood creek.&rdquo; The map shows
+            the shelf he meant.
+          </p>
+
+          <h3>What is not on it</h3>
+          <p>
+            No houses, fences, ditches or wagon roads. The sheet shows only what was measured or
+            written down, and no record we have read places those things in 1890. The ground is
+            today&rsquo;s ground, too. The highway, the ponds east of town and the levelled fields
+            were all made later, and the map marks them <em>later</em>. The pale scars beside the
+            creek are older channels. Where the creek ran in 1890 is not recorded.
+          </p>
+          <p class="notes__caveat">
+            How it was checked: the plat&rsquo;s street grid was laid over the streets that show in
+            the laser survey at six crossings across town. The two agree to within about 6 metres,
+            less than the width of a street.
+          </p>
+        </div>
+
+        <aside class="index" aria-label="Sources for the map">
+          <h3 class="index__h">The map &mdash; sources</h3>
+          <ol class="index__list">
+            {PRIMARY_SOURCES.map((s, i) => (
+              <li>
+                <span class="index__n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="index__body">
+                  <strong>{s.title}</strong>
+                  <span class="index__date">{s.date}</span>
+                  <span class="index__note">{s.note}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          {PRIMARY.print && <p class="lead__print">{PRIMARY.print.note}</p>}
+          <p class="lead__print">
+            Every patent on the map is in <a href="/data/castle-dale-land">the land table</a>, with a
+            link to its record. The story behind them is told in
+            <a href="/articles/castle-dale-land-1883-1920/">Whose Land Was It?</a>
+          </p>
+        </aside>
+      </div>
+    </section>
 
     <!-- ── Reading notes ───────────────────────────────────────── -->
     <section class="notes" aria-labelledby="notes-h">
       <div class="notes__text">
-        <h2 id="notes-h">How to read these models</h2>
+        <h2 id="notes-h">Five reconstructions: how to read them</h2>
         <p>
-          Each reconstruction lays the town&rsquo;s 1880 street grid over real terrain, then fills the
+          The map above stops where the records stop. The models below go further. Each
+          reconstruction lays the town&rsquo;s 1880 street grid over real terrain, then fills the
           blocks with houses, gardens, ditches, and fields as they plausibly stood in 1890. The grid and
           a handful of dated buildings are documented. Most individual houses, fences, and crops are
           <em>informed interpretation</em> &mdash; representative, not recorded.
@@ -260,7 +371,7 @@ const cell = (style: ReconstructionStyle, model: string) =>
     z-index: -2;
     background:
       linear-gradient(100deg, var(--coal-seam) 18%, color-mix(in srgb, var(--coal-seam) 55%, transparent) 55%, color-mix(in srgb, var(--coal-seam) 20%, transparent)),
-      url('/images/studies/castle-dale-1890/og.jpg') right center / cover no-repeat;
+      url('/images/studies/castle-dale-1890/og-lidar.jpg') right center / cover no-repeat;
     filter: sepia(0.35) saturate(0.85);
     transform: scale(1.04);
     animation: drift 24s ease-in-out infinite alternate;
@@ -359,6 +470,96 @@ const cell = (style: ReconstructionStyle, model: string) =>
     transition: background 0.2s, transform 0.2s;
   }
   .sheet__jump:hover { background: var(--sky-wash); transform: translateY(-1px); }
+  .sheet__jumps { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .sheet__jump--ghost {
+    background: transparent;
+    color: var(--sky-wash);
+    border: 1px solid color-mix(in srgb, var(--sandstone) 60%, transparent);
+  }
+  .sheet__jump--ghost:hover { background: color-mix(in srgb, var(--sandstone) 22%, transparent); }
+
+  /* ── The map (lead sheet) ── */
+  .lead {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 4rem 2rem 1rem;
+    scroll-margin-top: 4.5rem;
+  }
+  .lead__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .lead__h {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    line-height: var(--leading-tight);
+    margin-bottom: 1.75rem;
+  }
+  .lead__fig { margin: 0; }
+  .lead__frame {
+    position: relative;
+    display: block;
+    background: #17130f;
+    outline: 1px solid var(--rule);
+    outline-offset: 6px;
+    margin: 6px;
+    overflow: hidden;
+  }
+  .lead__frame img { display: block; width: 100%; height: auto; }
+  .lead__enter {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    background: var(--sandstone);
+    color: var(--coal-seam);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 2px;
+  }
+  .lead__frame:hover .lead__enter { background: var(--sky-wash); }
+  .lead__fig figcaption {
+    font-size: var(--text-xs);
+    color: var(--color-muted-text);
+    margin: 0.9rem 6px 0;
+  }
+  .lead__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1.25rem 6px 0;
+  }
+  .lead__size { font-family: var(--font-mono); font-weight: 400; color: var(--color-muted-text); }
+  .lead__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .lead__text h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--leading-tight);
+    margin: 2rem 0 0.75rem;
+  }
+  .lead__text h3:first-child { margin-top: 0; }
+  .lead__text p { margin-bottom: 1rem; max-width: 62ch; }
+  .lead__print {
+    font-size: var(--text-xs);
+    color: var(--color-muted-text);
+    line-height: 1.5;
+    padding: 0.75rem 0;
+    border-top: 1px dashed var(--rule);
+    position: relative;
+  }
+  .lead__print a { color: var(--color-link); }
 
   .sheet__inner > * {
     opacity: 0;
@@ -722,6 +923,7 @@ const cell = (style: ReconstructionStyle, model: string) =>
   /* ── Responsive ── */
   @media (max-width: 900px) {
     .notes { grid-template-columns: 1fr; gap: 2rem; }
+    .lead__cols { grid-template-columns: 1fr; gap: 2rem; }
   }
   @media (max-width: 760px) {
     .sheet__inner { padding: 1.5rem 1rem 3rem; }
@@ -730,7 +932,7 @@ const cell = (style: ReconstructionStyle, model: string) =>
     .sheet__coords div { margin-right: 0; padding-left: 0; border-right: 0; }
     .sheet__coords div:nth-child(odd) { border-right: 1px solid color-mix(in srgb, var(--sandstone) 25%, transparent); }
     .sheet__coords div:nth-child(even) { padding-left: 1rem; }
-    .notes, .plates, .onward { padding-left: 1rem; padding-right: 1rem; }
+    .notes, .plates, .onward, .lead { padding-left: 1rem; padding-right: 1rem; }
     .matrix { grid-template-columns: 1fr; }
     .matrix__corner, .matrix__colhead { display: none; }
     .matrix__rowhead {

@@ -5,7 +5,7 @@
  * always have a way back to the plates and the rest of the site.
  */
 import '../../../../styles/global.css';
-import { ALL_PLATES, STYLE_LABEL } from '../../../../data/castle-dale-1890';
+import { ALL_PLATES, STYLE_LABEL, plateLabel } from '../../../../data/castle-dale-1890';
 
 export function getStaticPaths() {
   return ALL_PLATES.map((r, i) => ({
@@ -21,8 +21,14 @@ export function getStaticPaths() {
 const { r, prev, next } = Astro.props;
 const base = '/studies/castle-dale/1890/';
 const src = `/maps/castle-dale-1890/${r.slug}.html`;
-const pageTitle = `Plate ${r.plate}: ${r.title} — Castle Dale, 1890 | Encyclopedia of Emery County`;
-const description = `${STYLE_LABEL[r.style]} 3-D reconstruction of Castle Dale, Utah, ca. 1890. ${r.description}`;
+const label = plateLabel(r);
+const pageTitle = `${label}: ${r.title} — Castle Dale, 1890 | Encyclopedia of Emery County`;
+const description = r.flat
+  ? `Top-down map of Castle Dale, Utah, in 1890. ${r.description}`
+  : `${STYLE_LABEL[r.style]} 3-D reconstruction of Castle Dale, Utah, ca. 1890. ${r.description}`;
+const frameTitle = r.flat
+  ? `Zoomable map: Castle Dale, 1890 — ${r.title}`
+  : `Interactive 3-D model: Castle Dale, 1890 — ${label}, ${r.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(`/images/studies/castle-dale-1890/${r.slug}.webp`, Astro.site);
 ---
@@ -57,18 +63,18 @@ const ogImageURL = new URL(`/images/studies/castle-dale-1890/${r.slug}.webp`, As
   <header class="bar">
     <a class="bar__back" href={base}>
       <span aria-hidden="true">&larr;</span>
-      <span class="bar__back-long">All plates</span>
+      <span class="bar__back-long">Map and plates</span>
       <span class="bar__back-short">Plates</span>
     </a>
 
     <div class="bar__title">
-      <span class="bar__plate">Plate {r.plate}</span>
+      <span class="bar__plate">{label}</span>
       <span class="bar__name">{r.title}</span>
       <span class="bar__tags">{STYLE_LABEL[r.style]} &middot; {r.model}</span>
     </div>
 
     <nav class="bar__nav" aria-label="Other plates">
-      <a href={`${base}${prev.slug}/`} title={`Plate ${prev.plate}: ${prev.title}`} aria-label={`Previous: Plate ${prev.plate}`}>&lsaquo;</a>
+      <a href={`${base}${prev.slug}/`} title={`${plateLabel(prev)}: ${prev.title}`} aria-label={`Previous: ${plateLabel(prev)}`}>&lsaquo;</a>
       <ol class="bar__dots">
         {ALL_PLATES.map((p) => (
           <li>
@@ -76,12 +82,12 @@ const ogImageURL = new URL(`/images/studies/castle-dale-1890/${r.slug}.webp`, As
               href={`${base}${p.slug}/`}
               class={p.slug === r.slug ? 'is-current' : ''}
               aria-current={p.slug === r.slug ? 'page' : undefined}
-              title={`Plate ${p.plate}: ${p.title}`}
+              title={`${plateLabel(p)}: ${p.title}`}
             >{p.plate}</a>
           </li>
         ))}
       </ol>
-      <a href={`${base}${next.slug}/`} title={`Plate ${next.plate}: ${next.title}`} aria-label={`Next: Plate ${next.plate}`}>&rsaquo;</a>
+      <a href={`${base}${next.slug}/`} title={`${plateLabel(next)}: ${next.title}`} aria-label={`Next: ${plateLabel(next)}`}>&rsaquo;</a>
     </nav>
 
     <a class="bar__full" href={src} target="_blank" rel="noopener">
@@ -89,7 +95,7 @@ const ogImageURL = new URL(`/images/studies/castle-dale-1890/${r.slug}.webp`, As
     </a>
   </header>
 
-  {r.experimental && r.intro && (
+  {r.intro && (
     <details class="intro" id="plate-intro" open>
       <summary><strong>{r.introLead}</strong> <span class="intro__hint">Read the note</span></summary>
       <div class="intro__body">
@@ -104,7 +110,7 @@ const ogImageURL = new URL(`/images/studies/castle-dale-1890/${r.slug}.webp`, As
     </div>
     <iframe
       src={src}
-      title={`Interactive 3-D model: Castle Dale, 1890 — Plate ${r.plate}, ${r.title}`}
+      title={frameTitle}
       allow="fullscreen"
       allowfullscreen
     ></iframe>

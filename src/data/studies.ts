@@ -71,12 +71,12 @@ export const STUDIES: OnePlaceStudy[] = [
     features: [
       {
         href: '/studies/castle-dale/1890/',
-        kicker: 'Interactive maps · 4 plates',
-        title: 'Castle Dale, 1890: Four Reconstructions',
+        kicker: 'Map · 1890',
+        title: 'Castle Dale, 1890: The Ground Beneath the Town',
         description:
-          'Walk the townsite as it may have looked ten years after it was surveyed — four rotatable 3-D models, two photographic and two simulation-style, built from the 1880 plat, the 1917 Sanborn map, and later surveys.',
-        image: '/images/studies/castle-dale-1890/photo-claude.webp',
-        cta: 'View the four plates',
+          'The town from straight above: a laser survey of the bare ground, coloured by height above Cottonwood Creek, with the 1880 plat and the first land patents laid on it. Five 3-D reconstructions of the same town follow.',
+        image: '/images/studies/castle-dale-1890/lidar-claude-fable52.webp',
+        cta: 'Open the 1890 map',
       },
       {
         href: '/studies/castle-dale/data/',

@@ -15,13 +15,28 @@ const chapterSubmenu = getAllParts().map((part) => ({
   chapters: CHAPTERS
     .filter((ch) => ch.part === part.number)
     .sort((a, b) => a.number - b.number)
-    .map((ch) => ({ num: ch.number, title: ch.title })),
+    .map((ch) => ({ href: `/chapters/${ch.number}`, label: `Ch. ${ch.number}: ${ch.title}` })),
 }));
+
+// One Place Studies: the study hub and its standing pages.
+const studiesSubmenu = [
+  {
+    part: 'Castle Dale One Place Study',
+    color: '#C85A54',
+    chapters: [
+      { href: '/studies/castle-dale/', label: 'The study and its articles' },
+      { href: '/studies/castle-dale/1890/', label: 'Castle Dale, 1890: the map' },
+      { href: '/studies/castle-dale/1890/#plates', label: 'Castle Dale, 1890: five reconstructions' },
+      { href: '/studies/castle-dale/data/', label: 'Castle Dale by the numbers' },
+      { href: '/studies/castle-dale/news/', label: 'Castle Dale in the news' },
+    ],
+  },
+];
 
 const navItems = [
   { label: 'Home', href: '/', submenu: null },
   { label: 'Chapters', href: '/chapters', submenu: chapterSubmenu },
-  { label: 'Studies', href: '/studies', submenu: null },
+  { label: 'Studies', href: '/studies', submenu: studiesSubmenu },
   { label: 'Articles', href: '/articles', submenu: null },
   { label: 'Explore', href: '/explore', submenu: null },
   { label: 'About', href: '/about', submenu: null },
@@ -78,8 +93,8 @@ function isActive(href: string): boolean {
                     <ul class="header__mega-list">
                       {section.chapters.map((chapter) => (
                         <li>
-                          <a href={`/chapters/${chapter.num}`} class="header__mega-link">
-                            Ch. {chapter.num}: {chapter.title}
+                          <a href={chapter.href} class="header__mega-link">
+                            {chapter.label}
                           </a>
                         </li>
                       ))}
@@ -138,6 +153,7 @@ function isActive(href: string): boolean {
                 {item.label}
               </summary>
               <div class="header__mobile-content">
+                <a href={item.href} class="header__mobile-link">All {item.label.toLowerCase()}</a>
                 {item.submenu.map((section) => (
                   <div class="header__mobile-section">
                     <h4 class="header__mobile-section-title" style={`color: ${section.color}`}>
@@ -146,8 +162,8 @@ function isActive(href: string): boolean {
                     <ul class="header__mobile-sublist">
                       {section.chapters.map((chapter) => (
                         <li>
-                          <a href={`/chapters/${chapter.num}`} class="header__mobile-link">
-                            Ch. {chapter.num}: {chapter.title}
+                          <a href={chapter.href} class="header__mobile-link">
+                            {chapter.label}
                           </a>
                         </li>
                       ))}
