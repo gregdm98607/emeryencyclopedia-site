@@ -1,0 +1,173 @@
+{
+  "updated": "2026-12-06",
+  "editions": [
+    {
+      "id": "2026-12",
+      "label": "December 2026",
+      "published": "2026-12-06",
+      "covers": "1 November to 6 December 2026"
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-06-cd1890-map",
+      "date": "2026-12-06",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "kind": "new",
+      "title": "A new map: Castle Dale, 1890, from straight above",
+      "summary": "A laser survey of the bare ground, coloured by height above Cottonwood Creek, with the 1880 town plat and the first land patents laid on it. It is now the lead map of the study. The five 3-D reconstructions are still there beneath it.",
+      "href": "/studies/castle-dale/1890/"
+    },
+    {
+      "id": "2026-12-06-cd-news-1881",
+      "date": "2026-12-06",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale"
+      ],
+      "kind": "expanded",
+      "title": "Castle Dale in the News now has 20 notices from 1881",
+      "summary": "Each notice gives the paper, the date and a link to the page at Utah Digital Newspapers. An item is added only after its link has been checked.",
+      "href": "/studies/castle-dale/news/"
+    },
+    {
+      "id": "2026-12-06-cd-land-rewrite",
+      "date": "2026-12-06",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale"
+      ],
+      "kind": "updated",
+      "title": "Whose Land Was It? has been rewritten for general readers",
+      "summary": "The article on Castle Dale's 171 federal land patents, 1883 to 1920, has a new text. The table and the figures are the same.",
+      "href": "/articles/castle-dale-land-1883-1920/"
+    },
+    {
+      "id": "2026-11-28-cd1890-plate-ib",
+      "date": "2026-11-28",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale"
+      ],
+      "kind": "new",
+      "title": "An experimental second reading of Plate I",
+      "summary": "The afternoon of 20 September 1890, rebuilt from the same evidence by a newer AI model and posted beside Plate I so the two can be compared.",
+      "href": "/studies/castle-dale/1890/photo-claude-fable52/"
+    },
+    {
+      "id": "2026-11-26-chapter-photographs",
+      "date": "2026-11-26",
+      "edition": "2026-12",
+      "scopes": [
+        "site"
+      ],
+      "kind": "expanded",
+      "title": "New photographs in six chapters",
+      "summary": "Chapters 14, 31, 33, 35, 37 and 39 gained photographs during November, seven in all. Chapters 12 and 37 each gained a sidebar.",
+      "href": "/chapters"
+    },
+    {
+      "id": "2026-11-21-cd-latest-research-nov",
+      "date": "2026-11-21",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale"
+      ],
+      "kind": "new",
+      "title": "Latest Research, November 2026: reading the 1880 census again",
+      "summary": "A line-by-line re-reading of the 1880 census, what the town looked like twenty years later, and two newspaper stories that turned out to be about other places.",
+      "href": "/articles/castle-dale-latest-2026-11/"
+    },
+    {
+      "id": "2026-11-21-cd-hub-v2",
+      "date": "2026-11-21",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "kind": "new",
+      "title": "The Castle Dale study page was rebuilt, with Data and News pages",
+      "summary": "Articles now run newest first. A Latest Research section carries provisional notes, Castle Dale by the Numbers gathers the census counts and land figures, and Castle Dale in the News collects early newspaper notices.",
+      "href": "/studies/castle-dale/"
+    },
+    {
+      "id": "2026-11-21-cd-1880-v2",
+      "date": "2026-11-21",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale"
+      ],
+      "kind": "updated",
+      "title": "Castle Dale, 1880 has been rewritten",
+      "summary": "The article on the town in its first census year has a new, second version.",
+      "href": "/articles/castle-dale-1880/"
+    },
+    {
+      "id": "2026-11-21-articles-nav",
+      "date": "2026-11-21",
+      "edition": "2026-12",
+      "scopes": [
+        "site"
+      ],
+      "kind": "new",
+      "title": "Articles have their own place in the menu",
+      "summary": "Standalone articles, which sit beside the chapters, can now be reached from the top of every page.",
+      "href": "/articles/"
+    },
+    {
+      "id": "2026-11-18-fact-corrections",
+      "date": "2026-11-18",
+      "edition": "2026-12",
+      "scopes": [
+        "site"
+      ],
+      "kind": "corrected",
+      "title": "Facts corrected in seven chapters",
+      "summary": "Chapters 14, 18, 26, 27, 29, 31 and 36 each had one or more facts corrected against a cited source.",
+      "href": "/chapters"
+    },
+    {
+      "id": "2026-11-16-sources-corrected",
+      "date": "2026-11-16",
+      "edition": "2026-12",
+      "scopes": [
+        "site"
+      ],
+      "kind": "corrected",
+      "title": "Sources re-checked across the chapters",
+      "summary": "Citations that did not hold up were corrected or removed. Chapter 12, Rock Art & Sacred Landscapes, has a revised text and a rebuilt list of sources, and two entries in Chapter 41, Further Reading, were replaced.",
+      "href": "/chapters/12"
+    },
+    {
+      "id": "2026-11-14-atlas-sample",
+      "date": "2026-11-14",
+      "edition": "2026-12",
+      "scopes": [
+        "site",
+        "castle-dale"
+      ],
+      "kind": "new",
+      "title": "A sample page from a planned settler land atlas",
+      "summary": "Who Owned the Land maps and lists the federal land patents that touch Township 18 South, Range 8 East: the Castle Dale townsite and the Orangeville side.",
+      "href": "/atlas/t18s-r8e/"
+    },
+    {
+      "id": "2026-11-12-cd-land-patents",
+      "date": "2026-11-12",
+      "edition": "2026-12",
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "kind": "new",
+      "title": "Every Castle Dale land patent, 1883 to 1920",
+      "summary": "A new article, a sortable table of all 171 patents with a link to each federal record, and a land layer on the 1890 reconstructions that can be switched on decade by decade.",
+      "href": "/data/castle-dale-land"
+    }
+  ]
+}
