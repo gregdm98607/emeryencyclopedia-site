@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-28",
+ "as_of": "2026-12-02",
  "note": "Blurbs are written by hand in news_blurbs.json (public voice); items without a URL link to Utah Digital Newspapers search.",
  "items": [
   {
@@ -10,6 +10,96 @@
    "title": "Deseret Evening News, 'Narrow Escape' reprint from Salt Lake Enquirer, 6 January 1881, p. 3",
    "url": "https://newspapers.lib.utah.edu/ark:/87278/s6517z2j/23172670",
    "blurb": "A Castle Dale letter dated 18 December 1880 tells how J. K. Reid and J. D. Kilpack, going out for Christmas goods, nearly died when their wagon slid off a narrow dugway in Salina Canyon.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-oj-1881-01-06-narrow-escape",
+   "date": "1881-01-06",
+   "publication": "Ogden Junction",
+   "type": "letter",
+   "title": "Ogden Junction, \"Narrow Escape\", 1881-01-06, p. 4",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6d26cfk/23768576",
+   "blurb": "The Ogden Junction reprints the 'Narrow Escape' letter and shows it was first written to the Provo Enquirer.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-slh-1881-01-22-jewkes-agent",
+   "date": "1881-01-22",
+   "publication": "Salt Lake Herald",
+   "type": "list",
+   "title": "Salt Lake Herald, Standing list of the Herald's local agents, 1881-01-22, p. 1",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s67096sw/10570542",
+   "blurb": "The Salt Lake Herald lists S. R. Jewkes as its agent at Castle Dale, one of the settlement's first links to the territorial press.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-dn-1881-02-23-castle-dale-letter",
+   "date": "1881-02-23",
+   "publication": "Deseret News (weekly)",
+   "type": "letter",
+   "title": "Deseret News (weekly), Correspondence: \"Castle Dale, Emery County, Utah, Jan. [ ]th, 1881\", 1881-02-23, p. 3",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6t73bz6/2634352",
+   "blurb": "A settler writes that most people have never heard of Castle Dale: three crops in, two schoolhouses, a horse-powered mill, and Joseph Boulden's new blacksmith shop.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-dn-1881-03-02-larsen-seely-letter",
+   "date": "1881-03-02",
+   "publication": "Deseret News (weekly)",
+   "type": "letter",
+   "title": "Deseret News (weekly), Correspondence: \"Castle Dale, Emery Co., U.T., Feb. [ ]th, A.D. 1881\", 1881-03-02, p. 10",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6pg2m8b/2634434",
+   "blurb": "The new Emery Stake presidency, Christian G. Larsen and Orange Seely, describe the valley, the Castle Dale townsite the apostles chose, and the mills and schools of the first winter.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-dn-1881-03-09-petersen-ane-maria-death",
+   "date": "1881-03-09",
+   "publication": "Deseret News (weekly)",
+   "type": "obituary",
+   "title": "Deseret News (weekly), Died: \"At Castle Dale, February [ ], 1881, Ane Maria\", 1881-03-09, p. 16",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6jq1vk2/2634519",
+   "blurb": "A one-line notice of an infant daughter, Ane Maria Petersen, who died at Castle Dale in February 1881.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-den-1881-03-30-castle-dale-letter",
+   "date": "1881-03-30",
+   "publication": "Deseret Evening News",
+   "type": "letter",
+   "title": "Deseret Evening News, Correspondence: \"Castle Dale, Emery County\", 1881-03-30, p. 4",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s63r4srx/23173021",
+   "blurb": "A traveller bound from St. George to Green River stops at Castle Dale in March 1881 to rest his teams with Orange Seeley.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-dn-1881-04-06-frederiksen-twins-death",
+   "date": "1881-04-06",
+   "publication": "Deseret News (weekly)",
+   "type": "obituary",
+   "title": "Deseret News (weekly), Died: \"In Castle Dale, March [ ], 1881, Maria and Dorthea\", 1881-04-06, p. 16",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s67668t3/2635990",
+   "blurb": "Twin daughters, Maria and Dorthea Frederiksen, born and lost at Castle Dale in March 1881.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-dn-1881-06-22-boulden-pound-notice",
+   "date": "1881-06-22",
+   "publication": "Deseret News (weekly)",
+   "type": "notice",
+   "title": "Deseret News (weekly), Estray notice, Castle Dale district pound, 1881-06-22, p. 3",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6t15z51/2636669",
+   "blurb": "Joseph L. Boulden, district pound keeper, advertises stray horses to be sold at the Castle Dale pound.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-oh-1881-06-27-indian-war-in-utah",
+   "date": "1881-06-27",
+   "publication": "Ogden Herald",
+   "type": "news",
+   "title": "Ogden Herald, \"Indian War in Utah\", 1881-06-27, p. 3",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6t1647c/7170195",
+   "blurb": "Telegraph reports of a June 1881 fight 'at Castle Valley, Utah.' This was the Castle Valley below the La Sal Mountains near Moab, not Castle Dale's valley.",
    "publishable": true
   },
   {
@@ -51,6 +141,76 @@
    "url": "https://newspapers.lib.utah.edu/ark:/87278/s6zh0s37/23173491",
    "blurb": "John K. Reid of Castle Dale calls at the paper: the new county seat has upwards of a hundred families, a sawmill at work, and Jasper Peterson as its bishop.",
    "publishable": true
+  },
+  {
+   "id": "SRC-slt-1881-07-23-late-indian-fights",
+   "date": "1881-07-23",
+   "publication": "Salt Lake Tribune",
+   "type": "letter",
+   "title": "Salt Lake Tribune, \"The Late Indian Fights\", 1881-07-23, p. 4",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s62f8xkf/13056874",
+   "blurb": "Letters from Moab on the 1881 fight in the La Sal Mountains, confirming that this 'Castle Valley' lay east of Moab.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-slh-1881-08-20-cloud-burst",
+   "date": "1881-08-20",
+   "publication": "Salt Lake Herald",
+   "type": "news",
+   "title": "Salt Lake Herald, \"Cloud Burst\", 1881-08-20, p. 8",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s680682g/10600770",
+   "blurb": "August 1881: cloudbursts wash out the Soldier Canyon road into Castle Valley and damage Castle Dale, 'the county seat of Castle Valley.'",
+   "publishable": true
+  },
+  {
+   "id": "SRC-slh-1881-10-01-hotel-arrivals-seeley",
+   "date": "1881-10-01",
+   "publication": "Salt Lake Herald",
+   "type": "list",
+   "title": "Salt Lake Herald, \"Hotel Arrivals\", 1881-10-01, p. 4",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6v99fks/10623183",
+   "blurb": "'O. Seeley, Castle Dale' signs in at a Salt Lake City hotel in the autumn of 1881.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-den-1881-11-05-wilcox-james-death",
+   "date": "1881-11-05",
+   "publication": "Deseret Evening News",
+   "type": "obituary",
+   "title": "Deseret Evening News, Died: \"At Castle Dale, Emery County, October 25, 1881, James\", 1881-11-05, p. 2",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s66m76q4/23173945",
+   "blurb": "James, son of James Henry and Harriet Ann Wilcox, born and died at Castle Dale on 25 October 1881.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-den-1881-12-19-johansen-mette-kirstine-death",
+   "date": "1881-12-19",
+   "publication": "Deseret Evening News",
+   "type": "obituary",
+   "title": "Deseret Evening News, Died: \"At Castle Dale, December 8, 1881, Mette Kirstine\", 1881-12-19, p. 2",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6jq50w8/23174125",
+   "blurb": "A December 1881 death notice for Mette Kirstine Johansen at Castle Dale; the printed text is damaged and still being read.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-dn-1881-12-28-castle-dale-letter",
+   "date": "1881-12-28",
+   "publication": "Deseret News (weekly)",
+   "type": "letter",
+   "title": "Deseret News (weekly), Correspondence: \"Castle Dale, Emery Co., Utah, December 14, 1881\", 1881-12-28, p. 16",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6b57d8j/2634111",
+   "blurb": "A December letter: no snow yet, high prices, the railroad's 'whisky and pistols', and the first death of a grown person in the settlement.",
+   "publishable": true
+  },
+  {
+   "id": "SRC-ecp-1913-05-24-larsen-annie-obituary",
+   "date": "1913-05-24",
+   "publication": "Emery County Progress",
+   "type": "obituary",
+   "title": "Emery County Progress, 'Another Local Pioneer Called to Eternal Rest,' 24 May 1913, p. 1",
+   "url": "https://newspapers.lib.utah.edu/ark:/87278/s6hq4vns/2869958",
+   "blurb": null,
+   "publishable": false
   }
  ]
 }
