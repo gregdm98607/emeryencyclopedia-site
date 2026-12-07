@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { getAllStudies, getStudy } from '../../data/studies';
 import { CHAPTERS } from '../../data/chapters';
+import WhatsNew from '../../components/WhatsNew.astro';
 
 export async function getStaticPaths() {
   return getAllStudies().map((study) => ({
@@ -70,6 +71,8 @@ const kindLabel: Record<string, string> = {
         ))}
       </section>
     )}
+
+    <WhatsNew scope={study.slug} limit={3} heading={`What's New in the ${study.shortLabel} Study`} anchor={study.slug} accent={study.color} flush />
 
     {fieldNotes.length > 0 && (
       <section class="study-latest" aria-labelledby="study-latest-h">

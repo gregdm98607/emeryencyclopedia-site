@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { whatsNewByEdition, KIND_LABEL, WHATS_NEW_UPDATED, longDate } from '../data/whats-new';
+
+const pageTitle = "What's New";
+const description =
+  'What has been added, expanded and corrected on the Encyclopedia of Emery County and in the Castle Dale One Place Study, month by month.';
+
+const sections = [
+  {
+    id: 'encyclopedia',
+    heading: 'Across the encyclopedia',
+    blurb: 'New chapters and pages, changes to how the site works, and corrections to what was already here.',
+    groups: whatsNewByEdition('site'),
+  },
+  {
+    id: 'castle-dale',
+    heading: 'Castle Dale One Place Study',
+    blurb: 'New articles, maps, data and newspaper notices from the study of one Castle Valley town.',
+    groups: whatsNewByEdition('castle-dale'),
+    hub: '/studies/castle-dale/',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={description}>
+  <div class="wnp">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><span>What&rsquo;s New</span>
+    </nav>
+
+    <header class="wnp__hero">
+      <h1>What&rsquo;s New</h1>
+      <p class="lede">
+        This encyclopedia is still being written, and what is already here keeps being checked. This
+        page lists what has been added, expanded and corrected, newest first.
+      </p>
+      <p class="wnp__asof">Updated {longDate(WHATS_NEW_UPDATED)}</p>
+      <p class="wnp__jump">
+        <a href="#encyclopedia">Across the encyclopedia</a>
+        <a href="#castle-dale">Castle Dale One Place Study</a>
+      </p>
+    </header>
+
+    {sections.map((sec) => (
+      <section class="wnp__section" id={sec.id} aria-labelledby={`${sec.id}-h`}>
+        <h2 id={`${sec.id}-h`}>{sec.heading}</h2>
+        <p class="wnp__blurb">
+          {sec.blurb}
+          {sec.hub && <> <a href={sec.hub}>Go to the study</a>.</>}
+        </p>
+        {sec.groups.map((g) => (
+          <div class="wnp__edition">
+            <h3>
+              {g.edition.label}
+              <span class="wnp__covers">{g.edition.covers}</span>
+            </h3>
+            <ol class="wnp__list">
+              {g.entries.map((e) => (
+                <li>
+                  <time datetime={e.date}>{longDate(e.date)}</time>
+                  <div>
+                    <span class={`wnp__kind wnp__kind--${e.kind}`}>{KIND_LABEL[e.kind]}</span>
+                    <a class="wnp__title" href={e.href}>{e.title}</a>
+                    <p>{e.summary}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
+    ))}
+
+    <section class="wnp__how" aria-labelledby="how-h">
+      <h2 id="how-h">How this page is kept</h2>
+      <p>
+        The list is brought up to date in the first week of every month, and sooner when something
+        is worth pointing out. Each line is drawn from the record of changes actually published to
+        the site, so nothing appears here before it is live. Small repairs, such as a fixed link or
+        a corrected citation format, are gathered into one line or left out.
+      </p>
+      <p>
+        If something here is wrong, or you can add to it, <a href="/contact/">write to us</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .wnp { max-width: 860px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+  .breadcrumb { display: flex; gap: 0.5rem; font-size: var(--text-xs); color: var(--color-muted-text); margin-bottom: 2rem; }
+  .breadcrumb a { color: var(--color-link); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .wnp__hero h1 { font-family: var(--font-display); margin-bottom: 0.75rem; }
+  .lede { font-size: var(--text-md); line-height: 1.6; max-width: 60ch; }
+  .wnp__asof { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--color-muted-text); margin: 1rem 0; }
+  .wnp__jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+  .wnp__jump a {
+    font-size: var(--text-xs); font-weight: 600; text-decoration: none; color: var(--canyon-shadow);
+    border: 1px solid var(--color-border); border-top: 3px solid var(--mesa-red); padding: 0.5rem 0.9rem;
+  }
+  .wnp__jump a:hover { background: var(--alkali-flat); }
+  .wnp__section { margin-top: 3rem; scroll-margin-top: 5rem; }
+  .wnp__section h2 { font-family: var(--font-display); font-size: var(--text-xl); border-bottom: 2px solid var(--canyon-shadow); padding-bottom: 0.5rem; }
+  .wnp__blurb { color: var(--color-muted-text); font-size: var(--text-sm); margin: 0.75rem 0 0; }
+  .wnp__blurb a { color: var(--color-link); }
+  .wnp__edition h3 {
+    font-family: var(--font-mono); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--mesa-red); margin: 2rem 0 0.25rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline;
+  }
+  .wnp__covers { letter-spacing: 0.04em; text-transform: none; color: var(--color-muted-text); }
+  .wnp__list { list-style: none; margin: 0; padding: 0; }
+  .wnp__list li {
+    display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.25rem;
+    padding: 1.1rem 0; border-bottom: 1px solid var(--color-border);
+  }
+  .wnp__list time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted-text); padding-top: 0.3rem; }
+  .wnp__kind {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sky-wash); background: var(--mesa-red); padding: 0.15rem 0.45rem; border-radius: 2px; margin-right: 0.5rem; vertical-align: 0.15em;
+  }
+  .wnp__kind--corrected { background: var(--deep-sky); }
+  .wnp__kind--updated, .wnp__kind--expanded { background: var(--forest-green); }
+  .wnp__title { font-family: var(--font-display); font-weight: 700; color: var(--canyon-shadow); text-decoration: none; }
+  .wnp__title:hover { text-decoration: underline; text-decoration-color: var(--mesa-red); text-underline-offset: 3px; }
+  .wnp__list p { margin: 0.35rem 0 0; font-size: var(--text-sm); line-height: 1.6; }
+  .wnp__how { margin-top: 3.5rem; padding: 1.5rem 1.75rem; background: var(--alkali-flat); border-left: 3px solid var(--mesa-red); }
+  .wnp__how h2 { font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: 0.75rem; }
+  .wnp__how p { font-size: var(--text-sm); margin-bottom: 0.75rem; max-width: 65ch; }
+  .wnp__how a { color: var(--color-link); }
+  @media (max-width: 640px) {
+    .wnp { padding: 1.5rem 1rem 3rem; }
+    .wnp__list li { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

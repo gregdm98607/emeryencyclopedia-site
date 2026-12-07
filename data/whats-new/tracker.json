@@ -1,0 +1,600 @@
+{
+  "branch": "master",
+  "harvested_through": "437fd27c003ce6e95d2448df9ad2e3df5cda97fe",
+  "harvested_at": "2026-12-06",
+  "candidates": [
+    {
+      "id": "e21b1fa",
+      "commit": "e21b1fa87309afdadc6e8132187d776864baaf99",
+      "date": "2026-11-04",
+      "subject": "content(ch35,ch39): digest items 2026-W44-ch35-photo-01, ch39-photo-01, ch39-photo-02 (veto window closed)",
+      "areas": [
+        "Chapter figures and photographs",
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 3,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-26-chapter-photographs"
+    },
+    {
+      "id": "47925c4",
+      "commit": "47925c484b1b8fedd908008082e15047dd673ebc",
+      "date": "2026-11-08",
+      "subject": "api: send Accept-Encoding gzip on outbound fetches (SEC P2, W-CTO-561, security-scan 2026-11-02)",
+      "areas": [],
+      "scopes": [],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "b538bb0",
+      "commit": "b538bb0ca227d77cb819c0662785864c62ad1e40",
+      "date": "2026-11-09",
+      "subject": "content(ch18,ch26,ch27,ch29,ch31,ch36): fact corrections (see Corrections Log)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 6,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-18-fact-corrections"
+    },
+    {
+      "id": "b272009",
+      "commit": "b272009af6b743cf73743c42743bb167223eec35",
+      "date": "2026-11-09",
+      "subject": "content(ch37): digest items 2026-W44-ch37-eng-01 (veto window closed)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-26-chapter-photographs"
+    },
+    {
+      "id": "711bbed",
+      "commit": "711bbeddca850ae9c6c942c93c09625f16e9feb7",
+      "date": "2026-11-11",
+      "subject": "content(ch31): dead-link repair",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "36fd07d",
+      "commit": "36fd07d5861f3da01dd7ce041f0385367930e0f4",
+      "date": "2026-11-12",
+      "subject": "content(ch12): digest item 2026-W46-ch12-eng-01 (released early by Chairman ruling)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-26-chapter-photographs"
+    },
+    {
+      "id": "a99bcbe",
+      "commit": "a99bcbec7bf6a17395fb5bc243387740555ddec3",
+      "date": "2026-11-12",
+      "subject": "content(castle-dale): land patents 1883-1920 article, dataset page and Plate I land layer (W-CCO-089, W-CCO-088)",
+      "areas": [
+        "Castle Dale maps",
+        "Castle Dale articles",
+        "Land data",
+        "Castle Dale data pages"
+      ],
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "files": 6,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-12-cd-land-patents"
+    },
+    {
+      "id": "45ca3ec",
+      "commit": "45ca3eca156868810a69be9407ff1de36edf4da9",
+      "date": "2026-11-12",
+      "subject": "maps(castle-dale-1890): land patent layer on Plates II-IV as .land.html copies; Plate I text fix (W-CCO-088)",
+      "areas": [
+        "Castle Dale maps"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 4,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-12-cd-land-patents"
+    },
+    {
+      "id": "7a82185",
+      "commit": "7a821857117e7722b938ca043eb28378c3b80e00",
+      "date": "2026-11-12",
+      "subject": "maps(castle-dale-1890): land patent layer replaces the four original plates; highlights, weights and article link updated (W-CCO-088, W-CCO-089)",
+      "areas": [
+        "Castle Dale maps",
+        "Castle Dale articles"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 10,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-12-cd-land-patents"
+    },
+    {
+      "id": "cfb966d",
+      "commit": "cfb966d2019d920ca462cc86748b923614c803d8",
+      "date": "2026-11-12",
+      "subject": "contact: add Castle Dale One-Place Study line to Common Reasons to Write (W-CTO-817, W-CCO-481; ruling slate-w-cco-481-sops-register-route-a-20261112)",
+      "areas": [
+        "Site pages"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "skipped",
+      "note": "one line on the contact page"
+    },
+    {
+      "id": "16b7e70",
+      "commit": "16b7e7072236a5d5df564860ca5e61c4797c03ea",
+      "date": "2026-11-13",
+      "subject": "ci: pin GitHub Actions to commit SHAs (W-CTO-819)",
+      "areas": [],
+      "scopes": [],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "f5980d2",
+      "commit": "f5980d202f8b5f69ae9bd42365b904e79cdf59d1",
+      "date": "2026-11-15",
+      "subject": "fix(chapters): correct known-false citations and strip draft \"Proposed\" sections (W-CCO-425)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 37,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-16-sources-corrected"
+    },
+    {
+      "id": "64e8a11",
+      "commit": "64e8a1113a2f0347dd6d42db6d206a69051359ba",
+      "date": "2026-11-15",
+      "subject": "fix(ch41): replace fabricated Doelling Map 193 and Kerr & Kidwell entries in the bibliography (W-CCO-425)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-16-sources-corrected"
+    },
+    {
+      "id": "986c736",
+      "commit": "986c736a8a58867495fe8ef15074f6b37eee62c4",
+      "date": "2026-11-14",
+      "subject": "feat(atlas): settler atlas sample page for T18S R8E with Reserve form (W-CCO-206, BID-R-011)",
+      "areas": [
+        "Land data",
+        "Settler atlas"
+      ],
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "files": 4,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-14-atlas-sample"
+    },
+    {
+      "id": "cb76897",
+      "commit": "cb7689711643e54b83a72a50b8edbf0ac25c8d19",
+      "date": "2026-11-16",
+      "subject": "fix(ch12): port the 2026-08-22 redraft body; rebuilt bibliography, NRHP 1980, tribal-review disclosure (W-CCO-425)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-16-sources-corrected"
+    },
+    {
+      "id": "5846d2e",
+      "commit": "5846d2e6c47e70302b6ceef4a31dd0689753f19b",
+      "date": "2026-11-16",
+      "subject": "fix(chapters): remove reader-visible draft markers; cut or correct the claims they flagged (W-CCO-425 batch 2)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 25,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-16-sources-corrected"
+    },
+    {
+      "id": "524e9e4",
+      "commit": "524e9e4eb5d06c2615a23e28da493d38e345c709",
+      "date": "2026-11-17",
+      "subject": "config: weekend_deploys true - deploy 7 days a week (W-CTO-890, chat-chair-bot-merges-site-branches-no-hitl-20261117)",
+      "areas": [],
+      "scopes": [],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "bb28732",
+      "commit": "bb287327e2e2424217645d704f2874ea6d428988",
+      "date": "2026-11-17",
+      "subject": "gitignore: build/preview logs so they stop tripping the deploy hold (W-CTO-890)",
+      "areas": [],
+      "scopes": [],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "f3ef25c",
+      "commit": "f3ef25ce8f6803ee884db9c9c9766f4d21310afd",
+      "date": "2026-11-18",
+      "subject": "content(ch14): cross-links",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "skipped",
+      "note": "cross-links only"
+    },
+    {
+      "id": "f5e40e4",
+      "commit": "f5e40e454fe0ff63eb2299c5b0a409c28153635f",
+      "date": "2026-11-18",
+      "subject": "content(ch14): alt text",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "cabc3e0",
+      "commit": "cabc3e0ea34686b69f62fbb9665f846ce2a19c6e",
+      "date": "2026-11-18",
+      "subject": "content(ch14): dead-link repair",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "a37a5c1",
+      "commit": "a37a5c10d81402072024c4722744daab357992ff",
+      "date": "2026-11-18",
+      "subject": "content(ch14): fact corrections (see Corrections Log)",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-18-fact-corrections"
+    },
+    {
+      "id": "3bf90d4",
+      "commit": "3bf90d4c81dbd178b687255a98c684524c2b9a9a",
+      "date": "2026-11-18",
+      "subject": "content(ch31): digest items 2026-W46-ch31-photo-01 (veto window closed)",
+      "areas": [
+        "Chapter figures and photographs",
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 2,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-26-chapter-photographs"
+    },
+    {
+      "id": "3ae5a9a",
+      "commit": "3ae5a9a455e95c3bb87d983a0c9151dfb38fa7c6",
+      "date": "2026-11-19",
+      "subject": "content(ch33,ch37): digest items 2026-W46-ch37-photo-01, 2026-W46-ch33-photo-01 (veto window closed)",
+      "areas": [
+        "Chapter figures and photographs",
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 4,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-26-chapter-photographs"
+    },
+    {
+      "id": "c16b2d5",
+      "commit": "c16b2d5bee79b3d730e3f93448ce53a4937c196a",
+      "date": "2026-11-20",
+      "subject": "EEC contact: Castle Dale study registered with the Society for One-Place Studies, study page link (W-CCO-486, W-CTO-939)",
+      "areas": [
+        "Site pages"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "Held for the Chairman: announce the Society for One-Place Studies registration?",
+      "entry": "2026-11-20-cd-sops-registration"
+    },
+    {
+      "id": "539eb29",
+      "commit": "539eb298354bd623469896891e74189d64831794",
+      "date": "2026-11-21",
+      "subject": "W-CTO-979 (W-CCO-498): castle-dale-1880 v2 rewrite",
+      "areas": [
+        "Castle Dale articles"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-21-cd-1880-v2"
+    },
+    {
+      "id": "a9d9d14",
+      "commit": "a9d9d14aa6e4dcca45f627982f1f8eeb73fc5bae",
+      "date": "2026-11-21",
+      "subject": "Castle Dale hub v2: newest-first articles, Latest Research section, Data and News pages (W-CTO-981)",
+      "areas": [
+        "Castle Dale articles",
+        "Castle Dale maps",
+        "One Place Studies",
+        "Site design",
+        "Site pages",
+        "Castle Dale study pages"
+      ],
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "files": 17,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-21-cd-hub-v2"
+    },
+    {
+      "id": "4619f47",
+      "commit": "4619f47172888ebbcb5f9920163b7478c4c7abac",
+      "date": "2026-11-21",
+      "subject": "Add Articles to header nav and footer (W-CCO thread-20261121-cco-eec-articles-nav-cto, W-CTO-982)",
+      "areas": [
+        "Site design"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 2,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-21-articles-nav"
+    },
+    {
+      "id": "5ff63d2",
+      "commit": "5ff63d29f65b2b6aeeeec214dc4a05302936a4c4",
+      "date": "2026-11-26",
+      "subject": "content(ch14): digest items 2026-W47-ch14-photo-01 (veto window closed)",
+      "areas": [
+        "Chapter figures and photographs",
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 2,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-26-chapter-photographs"
+    },
+    {
+      "id": "9187985",
+      "commit": "918798512d80268972ab56a2495702db173bdbc2",
+      "date": "2026-11-28",
+      "subject": "W-CTO-1008: Castle Dale page fixes (article Sources, data page Share column + plain sources, news 5 items, M. J. Shelton)",
+      "areas": [
+        "Castle Dale articles",
+        "Castle Dale maps",
+        "Castle Dale study pages"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 4,
+      "status": "skipped",
+      "note": "small page fixes"
+    },
+    {
+      "id": "f0c7a3d",
+      "commit": "f0c7a3d1c6e0bff663fff0879adb6616757b4d4d",
+      "date": "2026-11-28",
+      "subject": "Post experimental Plate I-B (Claude Fable 5.2) beside Plate I",
+      "areas": [
+        "Castle Dale maps",
+        "Castle Dale study pages"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 5,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-28-cd1890-plate-ib"
+    },
+    {
+      "id": "b59d2dd",
+      "commit": "b59d2dd647762fb89585ec7de4690fcc0bb4bb67",
+      "date": "2026-11-29",
+      "subject": "W-CTO-1009: label and title Plate I-B (CCO msg 2026-11-29 07:07Z)",
+      "areas": [
+        "Castle Dale maps"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-11-28-cd1890-plate-ib"
+    },
+    {
+      "id": "4f22a1f",
+      "commit": "4f22a1f027c1956dcae3e492dc16184a9033386c",
+      "date": "2026-12-03",
+      "subject": "content(ch17): dead-link repair",
+      "areas": [
+        "Chapters"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "skipped",
+      "note": "auto: housekeeping or no reader-facing files"
+    },
+    {
+      "id": "0e6cc08",
+      "commit": "0e6cc08b681aba29faf7bcdc3d937a371416dc9b",
+      "date": "2026-12-06",
+      "subject": "About: Lund Covenant setting sentence (W-CTO-1056, chat-cto-1056-ai-quotable-deploy-all-three-20261206)",
+      "areas": [
+        "Site pages"
+      ],
+      "scopes": [
+        "site"
+      ],
+      "files": 1,
+      "status": "skipped",
+      "note": "one sentence on the About page"
+    },
+    {
+      "id": "ee2b9be",
+      "commit": "ee2b9be1e0eec3513df69861549c55c2ef52dd87",
+      "date": "2026-12-06",
+      "subject": "Castle Dale land article: approved public-voice v1 text (W-CTO-1045, W-CCO-499, chat-cdops-trk007-land-v1-approve-20261203)",
+      "areas": [
+        "Castle Dale articles"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-12-06-cd-land-rewrite"
+    },
+    {
+      "id": "437fd27",
+      "commit": "437fd27c003ce6e95d2448df9ad2e3df5cda97fe",
+      "date": "2026-12-06",
+      "subject": "Castle Dale News: 20 verified 1881 items (W-CTO-1046, W-CCO-676, chat-cdops-news-page-1881-publish-20261204)",
+      "areas": [
+        "Castle Dale maps"
+      ],
+      "scopes": [
+        "castle-dale"
+      ],
+      "files": 1,
+      "status": "used",
+      "note": "",
+      "entry": "2026-12-06-cd-news-1881"
+    },
+    {
+      "id": "m261206a",
+      "commit": null,
+      "date": "2026-12-06",
+      "subject": "Castle Dale 1890 lead map (branch cco/castle-dale-1890-lidar, commit e41940a)",
+      "areas": [
+        "added by hand"
+      ],
+      "scopes": [
+        "castle-dale",
+        "site"
+      ],
+      "files": 0,
+      "status": "used",
+      "entry": "2026-12-06-cd1890-map",
+      "note": "Entry published ahead of the merge; the link is live once that branch is merged."
+    }
+  ],
+  "editions": [
+    {
+      "id": "2026-12",
+      "published": "2026-12-06",
+      "harvested_from": "2026-11-01",
+      "harvested_through": "437fd27c003ce6e95d2448df9ad2e3df5cda97fe"
+    }
+  ]
+}

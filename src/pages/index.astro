@@ -3,6 +3,7 @@
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ChapterCard from '../components/ChapterCard.astro';
+import WhatsNew from '../components/WhatsNew.astro';
 import { CHAPTERS } from '../data/chapters';
 
 const status = {
@@ -40,6 +41,9 @@ const featuredChapters = CHAPTERS.filter(ch =>
       </div>
     </div>
   </section>
+
+  {/* ========== WHAT'S NEW (src/data/whats-new.json; updated monthly) ========== */}
+  <WhatsNew scope="site" limit={3} heading="What's New" anchor="encyclopedia" />
 
   {/* ========== PROJECT PIPELINE TRACKER ========== */}
   <section class="pipeline">
