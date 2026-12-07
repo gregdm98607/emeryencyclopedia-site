@@ -1,5 +1,11 @@
 /**
- * Castle Dale, 1890 — four interactive 3-D reconstructions of the townsite.
+ * Castle Dale, 1890 — one measured map and five interactive 3-D reconstructions
+ * of the townsite.
+ *
+ * The lead sheet (PRIMARY) is a flat, top-down map: a 2018 lidar survey of the
+ * bare ground with the 1880 plat and the land patents dated by 1890 laid on it.
+ * It shows only what was measured or written down. The reconstructions that
+ * follow imagine the town standing on that ground.
  *
  * Part of the Castle Dale One Place Study. The models themselves are
  * self-contained HTML files in /public/maps/castle-dale-1890/ (copies of the
@@ -10,7 +16,7 @@
  * each produced with two AI models from the same source maps.
  */
 
-export type ReconstructionStyle = 'photographic' | 'simulation';
+export type ReconstructionStyle = 'photographic' | 'simulation' | 'survey';
 
 export interface Reconstruction {
   /** URL slug; also the file name under /public/maps/castle-dale-1890/. */
@@ -33,7 +39,47 @@ export interface Reconstruction {
   /** Lead sentence and paragraphs shown at the top of the viewer page. */
   introLead?: string;
   intro?: string[];
+  /** Shown in place of "Plate <n>" in the viewer bar and page title. */
+  label?: string;
+  /** A flat map sheet (pan and zoom), not a rotatable 3-D model. */
+  flat?: boolean;
+  /** Full-size file a reader can download and print. */
+  print?: { href: string; note: string };
 }
+
+/**
+ * The lead sheet. Built 2026-12-06 from USGS 3DEP lidar, the 1880 plat, the
+ * CD-OPS land register and the BLM survey grid. Sources and checks are in the
+ * build note in the Castle_Dale_OPS project folder.
+ */
+export const PRIMARY: Reconstruction = {
+  slug: 'lidar-claude-fable52',
+  plate: 'Map',
+  label: 'The Map',
+  style: 'survey',
+  model: 'Claude Fable 5.2',
+  title: 'The Ground Beneath the Town',
+  description:
+    'Castle Dale from straight above. A laser survey of the bare ground, coloured by height above Cottonwood Creek, carries the 34 blocks of the 1880 plat and the 22 federal land patents here dated by the end of 1890, each with its patentee and date.',
+  highlights: [
+    'Find Main and Center, 8 metres (28 feet) above the creek\u2019s grade',
+    'Read the names on the first patents, from James G. Jack in 1883 to Emma Jeffs in December 1890',
+    'Follow the scars of the creek\u2019s older channels',
+    'See how the patents hold to the low ground and stop at the bench',
+  ],
+  weight: '4.9 MB',
+  flat: true,
+  print: {
+    href: '/maps/castle-dale-1890/lidar-claude-fable52.jpg',
+    note: '5300 \u00d7 4420 pixels. Prints at a scale of 1:12,000 (one inch to 1,000 feet) on a sheet 17.4 by 14.5 inches.',
+  },
+  introLead: 'Measured ground, with the paper records laid on it.',
+  intro: [
+    'The colours are a laser survey of the bare ground, made in 2018, read as height above Cottonwood Creek: pale blue-green in the creek bottom, deep teal on the shelf where the town stands, sand and rust red on the bench. The white squares are the 34 blocks M. J. Shelton platted on 28 December 1880. The gold lines are the federal land patents dated by the end of 1890, each with the name on the patent and its date.',
+    'Nothing on this sheet is imagined. Houses, fences, ditches and wagon roads are left off, because the sheet shows only what was measured or written down. The ground itself is today\u2019s, so the highway, the ponds and the levelled fields are later than 1890 and are marked that way.',
+    'Drag to move around the sheet and scroll or pinch to zoom. The five reconstructions that follow this sheet imagine the town standing on this ground.',
+  ],
+};
 
 export const RECONSTRUCTIONS: Reconstruction[] = [
   {
@@ -132,8 +178,9 @@ export const EXPERIMENTAL: Reconstruction[] = [
   },
 ];
 
-/** Every plate in reading order: Plate I-B sits directly after Plate I. */
+/** Every sheet in reading order: the map first, then Plate I, with Plate I-B directly after it. */
 export const ALL_PLATES: Reconstruction[] = [
+  PRIMARY,
   ...RECONSTRUCTIONS.slice(0, 1),
   ...EXPERIMENTAL,
   ...RECONSTRUCTIONS.slice(1),
@@ -142,12 +189,26 @@ export const ALL_PLATES: Reconstruction[] = [
 export const STYLE_LABEL: Record<ReconstructionStyle, string> = {
   photographic: 'Photographic',
   simulation: 'Simulation',
+  survey: 'Measured ground',
 };
 
 export const STYLE_BLURB: Record<ReconstructionStyle, string> = {
   photographic: 'Terrain, light, and vegetation rendered as a landscape painter might have seen them.',
   simulation: 'A legible, toy-like model built for reading the town plan at a glance.',
+  survey: 'The ground as a laser measured it, with only the surviving paper records laid on top.',
 };
+
+/** What a sheet is called in running text: "The Map", or "Plate II". */
+export const plateLabel = (r: Reconstruction) => r.label ?? `Plate ${r.plate}`;
+
+/** The sources the lead map was built from. */
+export const PRIMARY_SOURCES = [
+  { title: 'USGS 3D Elevation Program', date: 'Lidar, 2018', note: 'One-metre model of the bare ground (project UT Central QL1 B1)' },
+  { title: 'Castle Dale townsite plat', date: 'Surveyed 28 Dec. 1880', note: 'M. J. Shelton; 34 blocks as traced by Johansen & Tuttle, 1975' },
+  { title: 'General Land Office patents', date: '1883\u20131890', note: 'Bureau of Land Management records, through the study\u2019s land register' },
+  { title: 'Public Land Survey System', date: 'BLM CadNSDI', note: 'Section lines and parcel shapes, Townships 18 and 19 South, Range 8 East' },
+  { title: 'W. H. Lever, History of Sanpete and Emery Counties', date: '1898', note: 'The description of the town quoted on the map, page 610' },
+];
 
 /** The source maps all four reconstructions were built from. */
 export const SOURCE_MAPS = [

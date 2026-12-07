@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Castle Dale, 1890 · The Ground Beneath the Town</title>
+<meta name="description" content="Castle Dale, Emery County, Utah Territory, seen from above: the 1880 town plat and the federal land patents dated by the end of 1890, laid on a 2018 lidar survey of the bare ground coloured by height above Cottonwood Creek.">
+<style>
+:root{--ink:#17130f;--cream:#f5ecd7;--cream2:#d6c9aa;--gold:#e2b55a;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--cream);font:14px/1.4 var(--sans);overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#plate{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+#bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:rgba(23,19,15,.88);border:1px solid rgba(245,236,215,.2);border-radius:4px}
+#bar button,#bar a{appearance:none;border:1px solid rgba(245,236,215,.2);background:rgba(245,236,215,.05);color:var(--cream);font:600 13px/1 var(--sans);height:34px;min-width:38px;padding:0 11px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#bar button:hover,#bar a:hover{border-color:var(--gold)}
+#bar button:focus-visible,#bar a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#hint{position:fixed;left:14px;top:12px;font-size:12px;color:var(--cream2);background:rgba(23,19,15,.8);padding:5px 9px;border-radius:3px;pointer-events:none}
+</style></head><body>
+<div id="stage" tabindex="0" aria-label="Zoomable map. Drag to pan; scroll, pinch or use the buttons to zoom.">
+<img id="plate" src="lidar-claude-fable52.jpg" width="5300" height="4420" alt="Top-down map of Castle Dale, Utah. A laser survey of the bare ground is coloured by height above Cottonwood Creek: pale blue-green along the creek, sand on the middle ground, rust red on the bench north of town. White squares mark the 34 blocks of the 1880 plat; gold outlines mark 22 federal land patents dated 1883 to 1890, each with its patentee and date.">
+</div>
+<div id="hint">Drag to pan · scroll or pinch to zoom</div>
+<div id="bar" role="toolbar" aria-label="Map view">
+<button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+<button id="fit">Whole plate</button><button id="town">The town</button><button id="one">Full detail</button>
+<a href="lidar-claude-fable52.jpg" download>Download</a></div>
+<script>
+(()=>{const st=document.getElementById('stage'),im=document.getElementById('plate');const W=im.width,H=im.height;let s=1,x=0,y=0;
+const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+const mn=()=>Math.min(st.clientWidth/W,st.clientHeight/H);
+const cl=()=>{s=Math.max(mn()*0.9,Math.min(2,s));const vw=st.clientWidth,vh=st.clientHeight,w=W*s,h=H*s;x=w<vw?(vw-w)/2:Math.min(0,Math.max(vw-w,x));y=h<vh?(vh-h)/2:Math.min(0,Math.max(vh-h,y));ap()};
+const fit=()=>{s=mn();x=y=0;cl()};
+const zoomAt=(f,cx,cy)=>{const n=Math.max(mn()*0.9,Math.min(2,s*f));x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;cl()};
+const frame=(x0,y0,x1,y1)=>{s=Math.min(st.clientWidth/(x1-x0),st.clientHeight/(y1-y0),2);x=st.clientWidth/2-(x0+x1)/2*s;y=st.clientHeight/2-(y0+y1)/2*s;cl()};
+st.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY)},{passive:false});
+const P=new Map();let pd=0;
+st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);st.classList.add('drag')});
+st.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);if(P.size===1){x+=e.clientX-p[0];y+=e.clientY-p[1];cl()}
+ P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const a=[...P.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)zoomAt(d/pd,(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2);pd=d}});
+const up=e=>{P.delete(e.pointerId);pd=0;if(!P.size)st.classList.remove('drag')};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+st.addEventListener('keydown',e=>{const k=e.key,d=60;if(k==='+'||k==='=')zoomAt(1.25,st.clientWidth/2,st.clientHeight/2);else if(k==='-')zoomAt(0.8,st.clientWidth/2,st.clientHeight/2);else if(k==='ArrowLeft'){x+=d;cl()}else if(k==='ArrowRight'){x-=d;cl()}else if(k==='ArrowUp'){y+=d;cl()}else if(k==='ArrowDown'){y-=d;cl()}else if(k==='0')fit()});
+document.getElementById('in').onclick=()=>zoomAt(1.4,st.clientWidth/2,st.clientHeight/2);
+document.getElementById('out').onclick=()=>zoomAt(1/1.4,st.clientWidth/2,st.clientHeight/2);
+document.getElementById('fit').onclick=fit;
+document.getElementById('town').onclick=()=>frame(1650,1150,3650,2650);
+document.getElementById('one').onclick=()=>zoomAt(1/s,st.clientWidth/2,st.clientHeight/2);
+addEventListener('resize',cl);fit();})();
+</script></body></html>
