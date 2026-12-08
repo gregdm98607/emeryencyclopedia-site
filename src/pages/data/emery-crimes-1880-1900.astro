@@ -1,0 +1,493 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import data from '../../data/crimes/emery-crimes-1880-1900.json';
+
+// W-CCO-662 plan step 9 (2026-12-07). Built from the vault by
+// C-Suite/CCO/_work/w662/dataset/build_site_data_20261207.py; handling rules H1-H6
+// (chat-cco-eec-crime-handling-rules-20261121) are applied in the data, not here.
+const { counts, source, rows, map } = data;
+const pageTitle = 'Emery County Crime in the Papers, 1880–1900';
+const description = `${counts.emery} crimes reported from Emery County, Utah, in ${counts.firstYear}–${counts.lastYear}, plus ${counts.related} related cases from neighboring counties, each checked against the newspaper page: date, place, the county as it was then, the offence, the accused and what the court did. Sortable and filterable.`;
+const types = Array.from(new Set(rows.map((r: any) => r.type))).sort();
+const periodLabel: Record<string, string> = {
+  '1880-1890': '1880–1890 (before Grand County)',
+  '1890-1894': '1890–1894 (after Grand County)',
+  '1894-1896': '1894 on (after Carbon County)',
+};
+// cases per town in each boundary period (1896-1900 cases use the 1894 line)
+const periodCounts: Record<string, Record<string, number>> = {};
+for (const p of map.periods) {
+  periodCounts[p.period] = {};
+  for (const r of rows as any[]) {
+    if (!r.mapPlace) continue;
+    const inP = p.period === '1894-1896' ? r.year >= 1894 && (r.periods.includes('1894-1896') || r.year >= 1896) : r.periods.split('; ').includes(p.period);
+    if (inP) periodCounts[p.period][r.mapPlace] = (periodCounts[p.period][r.mapPlace] || 0) + 1;
+  }
+}
+const allCounts: Record<string, number> = Object.fromEntries(map.towns.map((t: any) => [t.name, t.n]));
+const radius = (n: number) => (n ? 4 + Math.sqrt(n) * 4 : 0);
+---
+
+<BaseLayout title={pageTitle} description={description}>
+  <div class="dataset-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/articles/emery-crimes-1880-1900/">Emery County Crime in the Papers</a>
+      <span>/</span>
+      <span>Dataset</span>
+    </nav>
+
+    <header class="dataset-header">
+      <p class="kicker">Dataset · Emery County in the News</p>
+      <h1>{pageTitle}</h1>
+      <p class="lede">{description}</p>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-num">{counts.emery}</span><span class="stat-label">Emery cases</span></div>
+        <div class="stat"><span class="stat-num">{counts.related}</span><span class="stat-label">Related cases</span></div>
+        <div class="stat"><span class="stat-num">{counts.firstYear}–{counts.lastYear}</span><span class="stat-label">Years</span></div>
+      </div>
+
+      <div class="actions">
+        <a href="/data/emery-crimes-1880-1900/emery-crimes_1880-1900.csv" class="btn btn-primary" download>↓ Download the table (.csv)</a>
+        <a href="/data/emery-crimes-1880-1900/emery-county_boundaries_1880-1896.geojson" class="btn btn-secondary" download>↓ County lines 1880–1896 (.geojson)</a>
+        <a href="/articles/emery-crimes-1880-1900/" class="btn btn-secondary">← Read the article</a>
+      </div>
+    </header>
+
+    <details class="source-citation">
+      <summary>Source citation &amp; provenance</summary>
+      <dl>
+        <dt>Cases</dt><dd>{source.cases}</dd>
+        <dt>Reading</dt><dd>{source.reading}</dd>
+        <dt>What is left out</dt><dd>{source.rules}</dd>
+        <dt>Not yet searched</dt><dd>{source.gap}</dd>
+        <dt>Map</dt><dd>{source.geometry}</dd>
+        <dt>Full citation</dt><dd class="full-citation">{source.citationFull}</dd>
+      </dl>
+    </details>
+
+    <section class="crime-map" aria-labelledby="map-h">
+      <h2 id="map-h">Which county were you in?</h2>
+      <p class="map-note">Emery County was much bigger in 1880 than it is today. Pick a period to see the county line as it stood and the towns where reported cases happened then. {counts.placed} of the {counts.emery} Emery cases name a town; the rest were reported only as "Emery County" or from the backcountry.</p>
+      <div class="period-toggle" role="group" aria-label="County line period">
+        <button type="button" class="btn btn-ghost period-btn" data-period="all" aria-pressed="true">All years</button>
+        {map.periods.map((p: any) => (
+          <button type="button" class="btn btn-ghost period-btn" data-period={p.period} aria-pressed="false">{periodLabel[p.period] ?? p.period}</button>
+        ))}
+      </div>
+      <svg viewBox={`0 0 ${map.width} ${map.height}`} class="map-svg" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">Emery County lines 1880–1896 and towns with reported crimes</title>
+        <desc id="map-desc">Outline of Emery County as it stood in each period, with circles sized by the number of reported cases at each town. Largest: {map.towns.slice(0, 4).map((t: any) => `${t.name} ${t.n}`).join(', ')}.</desc>
+        {map.periods.map((p: any, i: number) => (
+          <path d={p.path} class="county-line" data-period={p.period} style={i === 0 ? '' : 'opacity:0.25'} />
+        ))}
+        {map.towns.map((t: any) => (
+          <g class="town" data-town={t.name} data-side={t.side} data-dy={t.dy}
+             data-all={allCounts[t.name] || 0}
+             {...Object.fromEntries(map.periods.map((p: any) => [`data-p${p.period.slice(0, 4)}`, periodCounts[p.period][t.name] || 0]))}>
+            <circle cx={t.x} cy={t.y} r={radius(t.n)} />
+            <text x={t.x + t.side * (radius(t.n) + 3)} y={t.y + 4 + t.dy} text-anchor={t.side < 0 ? 'end' : 'start'}>{`${t.name} ${t.n}`}</text>
+          </g>
+        ))}
+      </svg>
+      <p class="map-caption" id="map-caption">All years: every period's line is drawn; the 1880 county (darkest) included what became Grand County in 1890 and Carbon County in 1894.</p>
+    </section>
+
+    <section class="filters">
+      <h2>Cases <span class="count" id="crime-count">({counts.rows})</span></h2>
+      <div class="filter-grid">
+        <label class="filter">
+          <span>Search</span>
+          <input type="search" id="filter-q" placeholder="name, place, offence, year…" />
+        </label>
+        <label class="filter">
+          <span>Type</span>
+          <select id="filter-type">
+            <option value="">All</option>
+            {types.map((t: any) => <option value={t}>{t}</option>)}
+          </select>
+        </label>
+        <label class="filter">
+          <span>Scope</span>
+          <select id="filter-scope">
+            <option value="">All</option>
+            <option value="Emery case">Emery cases</option>
+            <option value="Related case">Related cases</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>Decade</span>
+          <select id="filter-decade">
+            <option value="">All</option>
+            <option value="1880">1880s</option>
+            <option value="1890">1890s</option>
+            <option value="1900">1900</option>
+          </select>
+        </label>
+        <button id="filter-clear" class="btn btn-ghost">Clear filters</button>
+      </div>
+    </section>
+
+    <div class="table-wrap">
+      <table class="data-table" id="crime-table">
+        <thead>
+          <tr>
+            <th data-sort="no" data-type="number">No.</th>
+            <th data-sort="date">Date</th>
+            <th data-sort="place">Place, as reported</th>
+            <th data-sort="county">County at the time</th>
+            <th data-sort="offence">Offence</th>
+            <th data-sort="accused">Accused</th>
+            <th>What the court did</th>
+            <th>Page</th>
+          </tr>
+        </thead>
+        <tbody id="crime-body">
+          {rows.map((r: any) => (
+            <tr
+              data-no={r.no}
+              data-date={r.date}
+              data-place={r.place}
+              data-county={r.county}
+              data-offence={r.offence}
+              data-accused={r.accused}
+              data-type={r.type}
+              data-scope={r.scope}
+              data-decade={String(Math.floor(r.year / 10) * 10)}
+              data-search={`${r.date} ${r.place} ${r.county} ${r.offence} ${r.type} ${r.accused} ${r.outcome} ${r.note}`.toLowerCase()}
+            >
+              <td>{r.no}</td>
+              <td style="white-space:nowrap">{r.date}</td>
+              <td>{r.place}</td>
+              <td>{r.county}</td>
+              <td>{r.offence}</td>
+              <td>{r.accused}</td>
+              <td>{r.outcome}{r.note && <span class="muted"> ({r.note})</span>}</td>
+              <td><a href={r.source} rel="external noopener" target="_blank" aria-label={`Newspaper page for case ${r.no}, ${r.date}`}>LoC</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="dataset-footnote">
+      Data last built: <time datetime={data.lastBuilt}>{new Date(data.lastBuilt + 'T12:00:00Z').toLocaleString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time>.
+      This is what the newspapers printed, not a full court record: many cases appear once and no verdict was ever reported. Dates are as precise as the report allows; a range such as 1895–1896 means the report gives no single date. Points on the map are town-level only.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const tbody = document.getElementById('crime-body') as HTMLTableSectionElement | null;
+  const countEl = document.getElementById('crime-count');
+  const filters = {
+    q: document.getElementById('filter-q') as HTMLInputElement | null,
+    type: document.getElementById('filter-type') as HTMLSelectElement | null,
+    scope: document.getElementById('filter-scope') as HTMLSelectElement | null,
+    decade: document.getElementById('filter-decade') as HTMLSelectElement | null,
+  };
+  const clearBtn = document.getElementById('filter-clear');
+  if (!tbody) throw new Error('crime-body missing');
+  const allRows = Array.from(tbody.querySelectorAll('tr'));
+  const keys = ['q', 'type', 'scope', 'decade'] as const;
+
+  const params = new URLSearchParams(window.location.search);
+  for (const k of keys) { const f = filters[k]; if (f && params.get(k)) f.value = params.get(k) || ''; }
+
+  function applyFilters() {
+    const q = (filters.q?.value || '').trim().toLowerCase();
+    const ty = filters.type?.value || '';
+    const sc = filters.scope?.value || '';
+    const de = filters.decade?.value || '';
+    let visible = 0;
+    for (const tr of allRows) {
+      const ds = tr.dataset;
+      const ok = (!q || (ds.search || '').includes(q)) && (!ty || ds.type === ty) && (!sc || ds.scope === sc) && (!de || ds.decade === de);
+      tr.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    }
+    if (countEl) countEl.textContent = `(${visible}${visible !== allRows.length ? ` of ${allRows.length}` : ''})`;
+    const url = new URL(window.location.href);
+    for (const k of keys) { url.searchParams.delete(k); const v = filters[k]?.value || ''; if (v) url.searchParams.set(k, v); }
+    window.history.replaceState({}, '', url.toString());
+  }
+  for (const f of Object.values(filters)) { if (f) f.addEventListener('input', applyFilters); }
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    for (const f of Object.values(filters)) { if (f) (f as HTMLInputElement | HTMLSelectElement).value = ''; }
+    applyFilters();
+  });
+  applyFilters();
+
+  const headers = document.querySelectorAll('#crime-table th[data-sort]');
+  let sortState: { key: string; dir: 1 | -1 } | null = null;
+  headers.forEach(th => {
+    th.addEventListener('click', () => {
+      const key = (th as HTMLElement).dataset.sort!;
+      const type = (th as HTMLElement).dataset.type || 'string';
+      const dir: 1 | -1 = sortState && sortState.key === key && sortState.dir === 1 ? -1 : 1;
+      sortState = { key, dir };
+      const sorted = [...allRows].sort((a, b) => {
+        const av = a.dataset[key] || '';
+        const bv = b.dataset[key] || '';
+        if (type === 'number') return (Number(av) - Number(bv)) * dir;
+        return av.localeCompare(bv) * dir;
+      });
+      for (const tr of sorted) tbody.appendChild(tr);
+      headers.forEach(h => h.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+    });
+  });
+
+  // Boundary toggle: show one period's county line and that period's town counts.
+  const captions: Record<string, string> = {
+    all: "All years: every period's line is drawn; the 1880 county (darkest) included what became Grand County in 1890 and Carbon County in 1894.",
+    '1880-1890': '1880–1890: Emery County ran east past Moab and Thompson and north to Price, Helper, Castle Gate and Scofield.',
+    '1890-1894': '1890–1894: Grand County took Moab and Thompson in March 1890. Price, Helper, Castle Gate and Scofield were still Emery County.',
+    '1894-1896': '1894 on: Carbon County took Price, Helper, Castle Gate and Scofield in March 1894, leaving close to the Emery County of today. Cases from 1896–1900 are counted here.',
+  };
+  const btns = document.querySelectorAll<HTMLButtonElement>('.period-btn');
+  const lines = document.querySelectorAll<SVGPathElement>('.county-line');
+  const towns = document.querySelectorAll<SVGGElement>('.town');
+  const cap = document.getElementById('map-caption');
+  const r = (n: number) => (n ? 4 + Math.sqrt(n) * 4 : 0);
+  function show(period: string) {
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
+    lines.forEach((l, i) => {
+      l.style.opacity = period === 'all' ? (i === 0 ? '1' : '0.25') : (l.dataset.period === period ? '1' : '0');
+    });
+    towns.forEach(g => {
+      const n = Number(period === 'all' ? g.dataset.all : g.getAttribute(`data-p${period.slice(0, 4)}`)) || 0;
+      const c = g.querySelector('circle')!; const t = g.querySelector('text')!;
+      c.setAttribute('r', String(r(n)));
+      t.setAttribute('x', String(Number(c.getAttribute('cx')) + Number(g.dataset.side || 1) * (r(n) + 3)));
+      t.textContent = `${g.dataset.town} ${n}`;
+      g.style.display = n ? '' : 'none';
+    });
+    if (cap) cap.textContent = captions[period] || '';
+  }
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.period || 'all')));
+</script>
+
+<style>
+  .crime-map { margin: 0 0 2.5rem; }
+  .map-note, .map-caption { max-width: 70ch; color: var(--color-text-muted, #555); line-height: 1.6; }
+  .map-caption { font-size: 0.9rem; font-style: italic; }
+  .period-toggle { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+  .period-btn[aria-pressed="true"] { background: var(--color-accent-primary, #C85A54); color: #fff; }
+  .map-svg { width: 100%; max-width: 820px; height: auto; background: #F7F3ED; border: 1px solid var(--color-border-light, #e5e5e5); border-radius: 6px; }
+  .county-line { fill: rgba(212, 165, 116, 0.18); stroke: #3B2F2F; stroke-width: 1.5; transition: opacity 0.2s; }
+  .town circle { fill: rgba(160, 82, 45, 0.75); stroke: #fff; stroke-width: 1; transition: r 0.2s; }
+  .town text { font-size: 12px; fill: #3B2F2F; font-family: system-ui, sans-serif; paint-order: stroke; stroke: #F7F3ED; stroke-width: 3px; }
+
+  .dataset-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    color: var(--color-text, #1A1A2E);
+  }
+
+  .breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--color-accent-primary, #C85A54); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { color: var(--color-text-muted, #777); }
+
+  .dataset-header {
+    border-bottom: 1px solid var(--color-border-light, #e5e5e5);
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+  }
+  .kicker {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted, #777);
+    margin: 0 0 0.5rem;
+  }
+  .dataset-header h1 {
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem;
+    font-family: 'Libre Baskerville', serif;
+  }
+  .lede {
+    font-size: 1.0625rem;
+    color: var(--color-text-muted, #555);
+    max-width: 70ch;
+    line-height: 1.6;
+  }
+
+  .stats {
+    display: flex;
+    gap: 2rem;
+    margin: 1.5rem 0;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-accent-primary, #C85A54);
+    font-family: 'Libre Baskerville', serif;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted, #777);
+  }
+
+  .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 0.625rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--color-accent-primary, #C85A54); color: #fff; }
+  .btn-primary:hover { background: #a64a44; }
+  .btn-secondary { border-color: var(--color-accent-primary, #C85A54); color: var(--color-accent-primary, #C85A54); background: transparent; }
+  .btn-secondary:hover { background: rgba(200,90,84,0.05); }
+  .btn-ghost { border-color: var(--color-border-light, #ccc); background: transparent; color: var(--color-text-muted, #555); }
+
+  .source-citation {
+    background: #f9f7f3;
+    border-left: 3px solid #D4A574;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .source-citation summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .source-citation dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1rem;
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+  }
+  .source-citation dt {
+    font-weight: 600;
+    color: var(--color-text-muted, #555);
+  }
+  .source-citation dd { margin: 0; }
+  .source-citation .full-citation { font-style: italic; line-height: 1.6; }
+
+  .filters h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
+  }
+  .filters .count {
+    color: var(--color-text-muted, #777);
+    font-weight: normal;
+    font-size: 1rem;
+  }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem 1rem;
+    align-items: end;
+    margin-bottom: 1.5rem;
+  }
+  .filter { display: flex; flex-direction: column; gap: 0.25rem; }
+  .filter span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted, #777);
+  }
+  .filter input, .filter select {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.9375rem;
+    border: 1px solid var(--color-border-light, #ccc);
+    border-radius: 4px;
+    background: #fff;
+    font-family: inherit;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border-light, #e5e5e5);
+    border-radius: 6px;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .data-table th, .data-table td {
+    padding: 0.625rem 0.875rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border-light, #f0f0f0);
+  }
+  .data-table th {
+    background: #f9f7f3;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted, #555);
+    position: sticky;
+    top: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .data-table th[data-sort]:after {
+    content: ' ⇅';
+    opacity: 0.3;
+    font-size: 0.75rem;
+  }
+  .data-table th[data-sorted="asc"]:after { content: ' ↑'; opacity: 1; }
+  .data-table th[data-sorted="desc"]:after { content: ' ↓'; opacity: 1; }
+  .data-table tbody tr:hover { background: #fafafa; }
+  .data-table .muted { color: #aaa; }
+  .data-table .famid {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    background: #f0ede7;
+    padding: 0.125rem 0.375rem;
+    border-radius: 3px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .pill-provisional { background: #fff4e0; color: #8b5a00; }
+  .pill-verified { background: #e0f5e8; color: #1d6e3a; }
+
+  .dataset-footnote {
+    margin-top: 2rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted, #777);
+    font-style: italic;
+  }
+
+  @media (max-width: 640px) {
+    .dataset-page { padding: 1rem; }
+    .dataset-header h1 { font-size: 1.75rem; }
+    .stats { gap: 1rem; }
+    .stat-num { font-size: 1.5rem; }
+    .data-table { font-size: 0.8125rem; }
+    .data-table th, .data-table td { padding: 0.5rem 0.625rem; }
+  }
+</style>
