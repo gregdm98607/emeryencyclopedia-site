@@ -242,16 +242,22 @@ def render(spec: dict, out_path: Path) -> None:
         max_move=25,
     )
 
+    # ---- Snap labels back over their dots (W-CCO-260, 2026-12-07) -------
+    # adjustText 1.x ignores only_move for some force types and drifts labels
+    # sideways, so leader lines ended beside the dots (Ch26 defect). Keep the
+    # y it chose and restore x to the event year.
+    for t, ev in zip(text_objects, events):
+        t.set_x(ev.year)
+
     # ---- Connectors (drawn AFTER adjustText so they hit final pos) -------
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
-    for t, color in zip(text_objects, text_colors):
+    for t, color, ev in zip(text_objects, text_colors, events):
         bbox_disp = t.get_window_extent(renderer=renderer)
         bbox_data = bbox_disp.transformed(ax.transData.inverted())
-        x_center = (bbox_data.x0 + bbox_data.x1) / 2
         y_target = bbox_data.y0 if bbox_data.y0 > 0 else bbox_data.y1
-        ax.plot([x_center, x_center], [0, y_target],
-                color=color, linewidth=1.0, alpha=0.45, zorder=2)
+        ax.plot([ev.year, ev.year], [0, y_target],
+                color=color, linewidth=1.0, alpha=0.55, zorder=2)
 
     plt.subplots_adjust(top=0.85, bottom=0.20, left=0.04, right=0.98)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -263,7 +269,7 @@ def render(spec: dict, out_path: Path) -> None:
 
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
-        print("usage: make_timeline.py <chapter_key>", file=sys.stderr)
+        print("usage: make_timeline.py <chapter_key> [out_dir]", file=sys.stderr)
         return 2
     key = argv[1]
     here = Path(__file__).parent
@@ -273,7 +279,8 @@ def main(argv: list[str]) -> int:
         return 1
     spec = load_yaml(yaml_path)
     out_basename = spec.get("out", f"{key}_opensource_timeline.png")
-    out_path = here.parents[1] / "public" / "images" / "chapters" / out_basename
+    out_dir = Path(argv[2]) if len(argv) > 2 else here.parents[1] / "public" / "images" / "chapters"
+    out_path = out_dir / out_basename
     render(spec, out_path)
     return 0
 
