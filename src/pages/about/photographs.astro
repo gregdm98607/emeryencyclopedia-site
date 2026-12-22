@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="How we use historical photographs" description="The rules the Encyclopedia of Emery County follows when it chooses, captions and publishes a photograph.">
+  <section class="photo-page">
+    <h1>How we use historical photographs</h1>
+    <p>The Encyclopedia of Emery County shows the place and its people as they were. These are the rules we hold ourselves to when we choose, caption and publish a photograph.</p>
+    <ol>
+      <li><strong>Real over illustrative.</strong> We show photographs of Emery County and its people, not stock images. We do not present AI-generated images as historical. Any modern reconstruction or illustration is labeled as one.</li>
+      <li><strong>Every image has a holder.</strong> Each caption carries a credit line naming the repository or family that holds the original, with a call number or item ID where there is one.</li>
+      <li><strong>Dates are honest.</strong> A date we show is a recorded date, or an estimate marked "ca." with its basis in the notes.</li>
+      <li><strong>Names with care.</strong> We name people only from a caption or a record. An uncertain identification says so.</li>
+      <li><strong>Living people and families.</strong> We do not publish images of people who may be living without permission. Family photographs appear only with the holder's permission and credit.</li>
+      <li><strong>The Ute people and earlier inhabitants.</strong> We show them with their names and context where known, and with the care the tribe asks for.</li>
+      <li><strong>Gaps are stated.</strong> Where no photograph exists, we say so instead of filling the space.</li>
+      <li><strong>Corrections welcome.</strong> If you can identify a person, a house or a date, please <a href="/contact">write to us</a>. Your note may also bring new photographs to light.</li>
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .photo-page {
+    max-width: 780px;
+    margin: 3rem auto 4rem;
+    padding: 0 1.5rem;
+    font-family: var(--font-body);
+    line-height: 1.75;
+    color: #2A2A3E;
+  }
+
+  .photo-page h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--coal-seam);
+    font-family: 'Libre Baskerville', Georgia, serif;
+  }
+
+  .photo-page li {
+    margin-bottom: 0.75rem;
+  }
+
+  .photo-page a {
+    color: var(--canyon-bronze);
+    font-weight: 600;
+  }
+</style>
