@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emeryencyclopedia.com/sitemap.xml
+Sitemap: https://emeryencyclopedia.com/sitemap-index.xml
 
 # AI Crawlers - Explicitly Allowed
 User-agent: GPTBot
