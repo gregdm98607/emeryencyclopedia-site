@@ -20,7 +20,7 @@ const EDITIONS: SwellEdition[] = [
     title: 'The store at Ferron that kept getting robbed',
     description:
       'The first Swell Report: three break-ins at the Ferron store, why Price and Moab records can be filed under Emery County, and what is new on the site.',
-    live: false,
+    live: true,
   },
 ];
 
