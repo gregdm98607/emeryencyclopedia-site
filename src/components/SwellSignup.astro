@@ -1,0 +1,62 @@
+---
+// Signup box for the Swell Report. Sends no `source`, so /api/subscribe files the address
+// under the general eec-swell-report Kit tag (same as the footer form).
+interface Props {
+  button?: string;
+}
+const { button = 'Sign me up' } = Astro.props;
+---
+
+<form class="swell-signup" data-swell-signup>
+  <input type="email" name="email" placeholder="Enter your email" required aria-label="Email address" />
+  <button type="submit">{button}</button>
+  <p class="swell-signup__status" aria-live="polite"></p>
+</form>
+
+<style>
+  .swell-signup { display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: 34rem; }
+  .swell-signup input {
+    flex: 1 1 15rem; padding: 0.75rem 1rem; font: inherit; color: var(--canyon-shadow);
+    background: #fff; border: 1px solid var(--color-border); border-radius: 4px;
+  }
+  .swell-signup button {
+    padding: 0.75rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer;
+    color: var(--sky-wash); background: var(--mesa-red); border: 0; border-radius: 4px;
+  }
+  .swell-signup button:disabled { opacity: 0.7; cursor: default; }
+  .swell-signup input:focus-visible, .swell-signup button:focus-visible { outline: 2px solid var(--deep-sky); outline-offset: 2px; }
+  .swell-signup__status { flex-basis: 100%; margin: 0; min-height: 1.4em; font-size: var(--text-sm); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-swell-signup]').forEach((form) => {
+    const btn = form.querySelector('button') as HTMLButtonElement;
+    const input = form.querySelector('input[name="email"]') as HTMLInputElement;
+    const status = form.querySelector('.swell-signup__status') as HTMLElement;
+    const label = btn.textContent;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      status.textContent = '';
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: input.value.trim() }),
+        });
+        if (res.ok) {
+          status.textContent = "You're in! Watch for your first Swell Report.";
+          input.value = '';
+        } else {
+          const data = await res.json().catch(() => ({}));
+          status.textContent = data.error || 'Something went wrong. Try again.';
+        }
+      } catch {
+        status.textContent = 'Something went wrong. Try again.';
+      }
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  });
+</script>

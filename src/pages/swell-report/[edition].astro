@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SwellSignup from '../../components/SwellSignup.astro';
+import { publishedEditions } from '../../data/swell-report';
+
+export function getStaticPaths() {
+  return publishedEditions.map((edition) => ({
+    params: { edition: edition.slug },
+    props: { edition },
+  }));
+}
+
+const { edition } = Astro.props;
+const letters = import.meta.glob<{ default: any }>('../../editions/swell-*.mdx', { eager: true });
+const Letter = letters[`../../editions/swell-${edition.slug}.mdx`]?.default;
+if (!Letter) throw new Error(`No letter text at src/editions/swell-${edition.slug}.mdx`);
+---
+
+<BaseLayout title={`The Swell Report, ${edition.label}`} description={edition.description}>
+  <article class="letter">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><a href="/swell-report/">The Swell Report</a><span>/</span><span>{edition.label}</span>
+    </nav>
+    <h1>The Swell Report, {edition.label}</h1>
+    <div class="prose">
+      <Letter />
+    </div>
+    <aside class="letter__signup">
+      <p>Get the next one by email. One letter a month, on the first Tuesday.</p>
+      <SwellSignup />
+    </aside>
+  </article>
+</BaseLayout>
+
+<style>
+  .letter { max-width: 760px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+  .breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: var(--text-xs); color: var(--color-muted-text); margin-bottom: 2rem; }
+  .breadcrumb a { color: var(--color-link); }
+  h1 { font-family: var(--font-display); margin-bottom: 1.25rem; }
+  .letter__signup { margin-top: 3rem; padding: 1.5rem 1.75rem; background: var(--alkali-flat); border-left: 3px solid var(--mesa-red); }
+  .letter__signup p { margin: 0 0 1rem; font-weight: 600; }
+  @media (max-width: 640px) { .letter { padding: 1.5rem 1rem 3rem; } }
+</style>

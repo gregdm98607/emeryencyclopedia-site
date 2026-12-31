@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SwellSignup from '../../components/SwellSignup.astro';
+import { publishedEditions } from '../../data/swell-report';
+---
+
+<BaseLayout
+  title="The Swell Report"
+  description="One letter a month from the Encyclopedia of Emery County: what is new on the site, one story told short, and one place worth your time."
+>
+  <div class="swell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><span>The Swell Report</span>
+    </nav>
+    <h1>The Swell Report</h1>
+    <p class="lede">
+      One letter a month from the Encyclopedia of Emery County: what is new on the site, one story
+      told short, and one place worth your time. It comes on the first Tuesday.
+    </p>
+    <SwellSignup />
+    <p class="swell__note">
+      We do not share your address, and every letter has an unsubscribe link.
+    </p>
+
+    {publishedEditions.length > 0 && (
+      <section aria-labelledby="past-h">
+        <h2 id="past-h">Past letters</h2>
+        <ul class="swell__list">
+          {publishedEditions.map((e) => (
+            <li>
+              <span>{e.label}</span>
+              <a href={`/swell-report/${e.slug}/`}>{e.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .swell { max-width: 760px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+  .breadcrumb { display: flex; gap: 0.5rem; font-size: var(--text-xs); color: var(--color-muted-text); margin-bottom: 2rem; }
+  .breadcrumb a { color: var(--color-link); }
+  h1 { font-family: var(--font-display); margin-bottom: 0.75rem; }
+  .lede { font-size: var(--text-md); line-height: 1.6; margin-bottom: 1.5rem; }
+  .swell__note { font-size: var(--text-sm); color: var(--color-muted-text); }
+  h2 { font-family: var(--font-display); margin: 3rem 0 0.75rem; }
+  .swell__list { list-style: none; margin: 0; padding: 0; }
+  .swell__list li { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0.9rem 0; border-top: 1px solid var(--color-border); }
+  .swell__list span { flex: 0 0 9rem; font-size: var(--text-sm); color: var(--color-muted-text); }
+  .swell__list a { color: var(--color-link); font-weight: 600; }
+  @media (max-width: 640px) { .swell { padding: 1.5rem 1rem 3rem; } }
+</style>
