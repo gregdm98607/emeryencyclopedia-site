@@ -180,7 +180,7 @@ export const CHAPTERS: Chapter[] = [
     title: 'Water for the Desert',
     part: 3,
     status: 'final',
-    description: 'Water, the defining constraint of Emery County life: pioneer ditches and the 1890s salinization crisis, the federal Emery County Project (Joe\u2019s Valley, Huntington North, Millsite), the Colorado River Compact, the Emery Water Conservancy District, and the twenty-first-century megadrought.',
+    description: 'Water, the defining constraint of Emery County life: pioneer ditches and the 1890s salinization crisis, the federal Emery County Project (Joe\u2019s Valley and Huntington North), the Colorado River Compact, the Emery Water Conservancy District, and the twenty-first-century megadrought.',
     wordCount: 4579
   },
   {
@@ -328,7 +328,7 @@ export const CHAPTERS: Chapter[] = [
     title: 'Archives, Museums & Libraries',
     part: 6,
     status: 'final',
-    description: 'The working back-of-the-book for Emery County research: the County Archives in Castle Dale, the Museum of the San Rafael, the Pioneer Museum, the eight-branch library system, the Utah State Archives, the fully digitized Emery County Progress run, three university repositories at USU and BYU, and the practical research workflow that ties them all together.',
+    description: 'The working back-of-the-book for Emery County research: the County Archives in Castle Dale, the Museum of the San Rafael and its Pioneer Museum collection, the eight-branch library system, the Utah State Archives, the fully digitized Emery County Progress run, three university repositories at USU and BYU, and the practical research workflow that ties them all together.',
     wordCount: 4039
   },
   {
