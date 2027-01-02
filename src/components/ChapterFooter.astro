@@ -191,7 +191,7 @@ const nextPartInfo = nextChapter ? getPartColor(nextChapter.part) : null;
         headers: { 'Content-Type': 'application/json' },
         // source: 'chapter' routes this subscriber to the eec-chapters Kit tag
         // (distinct from the generic eec-swell-report tag used by the footer form)
-        body: JSON.stringify({ email, source: 'chapter' }),
+        body: JSON.stringify({ email, source: 'chapter', ...(() => { const q = new URLSearchParams(window.location.search); const o = {}; for (const k of ['utm_source', 'utm_content']) { const v = q.get(k); if (v) o[k] = v; } return o; })() }),
       });
 
       if (res.ok) {

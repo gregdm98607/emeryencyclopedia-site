@@ -549,7 +549,7 @@ const featuredChapters = CHAPTERS.filter(ch =>
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'chapter' }),
+        body: JSON.stringify({ email, source: 'chapter', ...(() => { const q = new URLSearchParams(window.location.search); const o = {}; for (const k of ['utm_source', 'utm_content']) { const v = q.get(k); if (v) o[k] = v; } return o; })() }),
       });
       if (res.ok) {
         if (ps) { ps.textContent = "You are in! Watch for new chapter announcements."; ps.style.color = '#7A8B6F'; }

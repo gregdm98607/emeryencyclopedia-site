@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { email, source, name, township, preorder } = req.body;
+  const { email, source, name, township, preorder, utm_source, utm_content } = req.body;
   if (!email || !email.includes('@')) {
     return res.status(400).json({ error: 'Valid email required' });
   }
@@ -36,6 +36,14 @@ export default async function handler(req, res) {
         }
       : {};
 
+  // W-CTO-1304 (CMO-2): pass utm_source / utm_content from the page URL into the Kit
+  // custom fields of the same names, so signups can be split by placement. Empty values are not sent.
+  const utm = {};
+  if (clip(utm_source, 100)) utm.utm_source = clip(utm_source, 100);
+  if (clip(utm_content, 200)) utm.utm_content = clip(utm_content, 200);
+  const payload = { ...extra };
+  if (Object.keys(utm).length) payload.fields = { ...(extra.fields || {}), ...utm };
+
   if (!API_SECRET || !TAG_ID) {
     return res.status(500).json({ error: 'Server configuration error' });
   }
@@ -46,7 +54,7 @@ export default async function handler(req, res) {
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept-Encoding': 'gzip' },
-        body: JSON.stringify({ api_secret: API_SECRET, email, ...extra }),
+        body: JSON.stringify({ api_secret: API_SECRET, email, ...payload }),
       }
     );
 

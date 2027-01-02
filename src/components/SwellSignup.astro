@@ -43,7 +43,7 @@ const { button = 'Sign me up' } = Astro.props;
         const res = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: input.value.trim() }),
+          body: JSON.stringify({ email: input.value.trim(), ...(() => { const q = new URLSearchParams(window.location.search); const o = {}; for (const k of ['utm_source', 'utm_content']) { const v = q.get(k); if (v) o[k] = v; } return o; })() }),
         });
         if (res.ok) {
           status.textContent = "You're in! Watch for your first Swell Report.";
